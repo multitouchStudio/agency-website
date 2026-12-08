@@ -96,13 +96,12 @@ input,textarea{background:#fffcfa;border-color:#ae8d7d;color:var(--ink)}
 .example::before{border-radius:inherit}
 .demo-body{position:relative;min-height:12.2rem}
 .demo-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem .65rem;align-items:center}
-.demo-pause,.demo-pick{color:#fff7f0;background:#47261e;border:1px solid #d48b6b;border-radius:7px;font:700 .85rem/1.2 system-ui,sans-serif;padding:.45rem .58rem;min-height:38px}
-.demo-pause{font-weight:650}
+.demo-pick{color:#fff7f0;background:#47261e;border:1px solid #d48b6b;border-radius:7px;font:700 .85rem/1.2 system-ui,sans-serif;padding:.45rem .58rem;min-height:38px}
 .demo-picks{display:flex;flex-wrap:wrap;gap:.4rem}
 .demo-pick{flex:1;min-width:3.25rem;text-align:center}
 .demo-pick[aria-pressed=true]{background:#ffd1b8;color:#442419;border-color:#ffd1b8}
-.demo-pause:hover,.demo-pick:not([aria-pressed=true]):hover{background:#6d392b}
-.demo-pause[hidden],.demo-controls[hidden]{display:none}
+.demo-pick:not([aria-pressed=true]):hover{background:#6d392b}
+.demo-controls[hidden]{display:none}
 .demo-body .example-problem{min-height:2.2em}
 .demo-body .example-next p{min-height:3em}
 .example-trace i{width:var(--fill)}
@@ -111,11 +110,11 @@ input,textarea{background:#fffcfa;border-color:#ae8d7d;color:var(--ink)}
 .demo-timer span{display:block;width:100%;height:100%;background:#ffc2a1;transform:scaleX(0);transform-origin:left}
 @media(prefers-reduced-motion:no-preference){
   .example:focus-within{transform:none}
-  .demo-pick,.demo-pause{transition:background-color .18s,color .18s,border-color .18s;min-height:40px}
+  .demo-pick{transition:background-color .18s,color .18s,border-color .18s;min-height:40px}
   .demo-pick:active,.demo-pause:active{transform:translateY(1px)}
 }
 @media(prefers-reduced-motion:reduce){.demo-timer,.demo-timer[hidden]{display:none}.example{transform:none}}
-@media(max-width:720px){.demo-body{min-height:0}.demo-body .example-problem{min-height:2.05em}.demo-body .example-next p{min-height:4.75em}.demo-pause,.demo-pick{min-height:44px}}
+@media(max-width:720px){.demo-body{min-height:0}.demo-body .example-problem{min-height:2.05em}.demo-body .example-next p{min-height:4.75em}.demo-pick{min-height:44px}}
 
 /* multitouch-ambient-gradient */
 body{position:relative;background:var(--paper)}
@@ -145,12 +144,28 @@ body{position:relative;background:var(--paper)}
   @keyframes ambient-peach-drift{0%{transform:translate3d(-12%,4%,0) scale(1.12)}100%{transform:translate3d(40%,-17%,0) scale(.94)}}
   @keyframes ambient-rose-drift{0%{transform:translate3d(17%,14%,0) scale(.93)}100%{transform:translate3d(-22%,-15%,0) scale(1.18)}}
 }
+
+/* multitouch-full-page-ambient */
+.gradient-field{position:fixed;inset:0;width:auto;height:auto;overflow:hidden;-webkit-mask-image:none;mask-image:none;
+  background:radial-gradient(ellipse at 8% 56%,#ffe7d1 0%,transparent 62%),radial-gradient(ellipse at 91% 38%,#ffddcc 0%,transparent 62%),#fff7ef}
+.gradient-field i{height:clamp(24rem,65vh,58rem);width:clamp(30rem,74vw,70rem)}
+.gradient-field .ambient-apricot{top:-16%;left:26%;opacity:.79;background:radial-gradient(ellipse,#ffa06b 0%,#ffc19b 28%,#ffd5bcb8 47%,transparent 71%)}
+.gradient-field .ambient-peach{top:34%;left:-25%;width:clamp(32rem,83vw,80rem);opacity:.84;background:radial-gradient(ellipse,#ffd185 0%,#ffc598 28%,#ffe2cba9 48%,transparent 72%)}
+.gradient-field .ambient-rose{top:25%;left:49%;opacity:.62;background:radial-gradient(ellipse,#ff876a 0%,#ffa899d2 32%,#ffd5c183 51%,transparent 73%)}
+@media(prefers-reduced-motion:no-preference){
+  .gradient-field .ambient-apricot{animation-name:wide-apricot;animation-duration:9s}
+  .gradient-field .ambient-peach{animation-name:wide-peach;animation-duration:12s}
+  .gradient-field .ambient-rose{animation-name:wide-rose;animation-duration:10s}
+  @keyframes wide-apricot{0%{transform:translate3d(-16%,-12%,0) scale(.93)}100%{transform:translate3d(27%,56%,0) scale(1.1)}}
+  @keyframes wide-peach{0%{transform:translate3d(-12%,22%,0) scale(1.06)}100%{transform:translate3d(49%,-49%,0) scale(1.01)}}
+  @keyframes wide-rose{0%{transform:translate3d(31%,37%,0) scale(1.11)}100%{transform:translate3d(-48%,-35%,0) scale(.95)}}
+}
 </style></head><body>
 <div class="motion-progress" aria-hidden="true"></div>
 <div class="gradient-field" aria-hidden="true"><i class="ambient-apricot"></i><i class="ambient-peach"></i><i class="ambient-rose"></i></div>
-<a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="wordmark" href="/">MULTITOUCH</a><div class="header-actions"><button id="ambient-toggle" class="ambient-toggle" type="button" aria-label="Pause background" data-playing="true" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path class="ambient-pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="ambient-play" d="M4 2l10 6-10 6z"/></svg><span class="ambient-label">Pause background</span></button><a class="header-link" href="#request">Ask Elli</a></div></header>
+<a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="wordmark" href="/">MULTITOUCH</a><div class="header-actions"><button id="ambient-toggle" class="ambient-toggle" type="button" aria-label="Pause motion" data-playing="true" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path class="ambient-pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="ambient-play" d="M4 2l10 6-10 6z"/></svg><span class="ambient-label">Pause motion</span></button><a class="header-link" href="#request">Ask Elli</a></div></header>
 <main id="main" class="shell">
-<section class="hero" aria-labelledby="title"><div class="hero-copy"><p class="eyebrow">Multitouch · Shopify Fix Finder</p><h1 id="title">Find one thing<br class="hero-break"> to fix on your Shopify store.</h1><p>Pick a problem and get a practical check you can run today. No email needed.</p><a class="start" href="#choose">Find my next fix</a></div><div class="example" role="group" aria-label="Example Shopify fixes"><div class="demo-toolbar"><p class="eyebrow">Fix preview</p><button class="demo-pause" type="button" id="demo-toggle" hidden>Pause demo</button></div><div class="example-window"><div class="example-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="demo-body" aria-live="off" aria-atomic="true"><p class="example-label">Symptom</p><p class="example-problem" id="demo-problem">Slow product pages</p><div class="example-next"><span aria-hidden="true">✓</span><p id="demo-tip">Check whether your main product image is slowing the page.</p></div><div class="example-trace" aria-hidden="true"><i></i><i></i><i></i></div></div></div><div class="demo-controls" hidden><div class="demo-picks" role="group" aria-label="Choose a demo example"><button class="demo-pick" type="button" aria-pressed="true">Speed</button><button class="demo-pick" type="button" aria-pressed="false">Cart</button><button class="demo-pick" type="button" aria-pressed="false">Theme</button></div><div class="demo-timer" aria-hidden="true" hidden><span></span></div></div></div></section>
+<section class="hero" aria-labelledby="title"><div class="hero-copy"><p class="eyebrow">Multitouch · Shopify Fix Finder</p><h1 id="title">Find one thing<br class="hero-break"> to fix on your Shopify store.</h1><p>Pick a problem and get a practical check you can run today. No email needed.</p><a class="start" href="#choose">Find my next fix</a></div><div class="example" role="group" aria-label="Example Shopify fixes"><div class="demo-toolbar"><p class="eyebrow">Fix preview</p></div><div class="example-window"><div class="example-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="demo-body" aria-live="off" aria-atomic="true"><p class="example-label">Symptom</p><p class="example-problem" id="demo-problem">Slow product pages</p><div class="example-next"><span aria-hidden="true">✓</span><p id="demo-tip">Check whether your main product image is slowing the page.</p></div><div class="example-trace" aria-hidden="true"><i></i><i></i><i></i></div></div></div><div class="demo-controls" hidden><div class="demo-picks" role="group" aria-label="Choose a demo example"><button class="demo-pick" type="button" aria-pressed="true">Speed</button><button class="demo-pick" type="button" aria-pressed="false">Cart</button><button class="demo-pick" type="button" aria-pressed="false">Theme</button></div><div class="demo-timer" aria-hidden="true" hidden><span></span></div></div></div></section>
 <section class="section" aria-labelledby="choose"><h2 id="choose" class="chat-jump" tabindex="-1">What isn’t working?</h2><p class="small">Choose the symptom closest to what you’re seeing.</p>
 <div class="grid"><div class="choices" id="choices" role="group" aria-label="Shopify symptoms"></div><div class="panel" id="result" aria-live="polite" aria-atomic="true"><p class="eyebrow">Your quick check</p><h3>Start with the symptom</h3><p>A practical next step will appear here.</p></div></div>
 <noscript><p>Turn on JavaScript for the guided checks, or <a href="mailto:elli@multitouch.studio">email Elli</a> with your public store URL and what is going wrong.</p></noscript></section>
@@ -297,7 +312,6 @@ document.querySelector("#request-controls").disabled=false;
   const controls = card.querySelector('.demo-controls');
   const timerBar = card.querySelector('.demo-timer span');
   const timerTrack = timerBar.parentElement;
-  const toggle = card.querySelector('#demo-toggle');
   const buttons = Array.from(card.querySelectorAll('.demo-pick'));
   const bars = Array.from(card.querySelectorAll('.example-trace i'));
   const preference = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -307,7 +321,7 @@ document.querySelector("#request-controls").disabled=false;
     {title:'A theme section is hard to edit', tip:'Check whether the theme editor exposes a setting before editing the code.', bars:[67,43,82]}
   ];
   const interval = 5400;
-  let current = 0, autoplay = preference.matches, onscreen = !('IntersectionObserver' in window), hovering = false;
+  let current = 0, autoplay = preference.matches, siteMotion = true, onscreen = !('IntersectionObserver' in window), hovering = false;
   let time = null, timerMotion = null, contentMotion = null, barMotions = [];
   function show(index, announce) {
     current = index;
@@ -319,7 +333,7 @@ document.querySelector("#request-controls").disabled=false;
     bars.forEach((bar,i) => bar.style.setProperty('--fill', item.bars[i]+'%'));
     contentMotion?.cancel();
     barMotions.forEach(a => a.cancel());
-    if (preference.matches && typeof body.animate === 'function') {
+    if (siteMotion && preference.matches && typeof body.animate === 'function') {
       contentMotion = body.animate([{opacity:.32,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.18,.72,.27,1)'});
       barMotions = bars.map((bar,i) => bar.animate([{transform:'scaleX(.18)'},{transform:'scaleX(1)'}],{duration:420,delay:i*60,fill:'backwards',easing:'cubic-bezier(.18,.75,.25,1)'}));
     }
@@ -332,9 +346,7 @@ document.querySelector("#request-controls").disabled=false;
   }
   function updateTimer() {
     stopTimer();
-    toggle.hidden = !preference.matches;
-    toggle.textContent = autoplay?'Pause demo':'Play demo';
-    const running = autoplay && preference.matches && onscreen && !hovering && !document.hidden;
+    const running = siteMotion && autoplay && preference.matches && onscreen && !hovering && !document.hidden;
     timerTrack.hidden = !running;
     if (!running) return;
     if (typeof timerBar.animate === 'function') {
@@ -350,20 +362,20 @@ document.querySelector("#request-controls").disabled=false;
     show(index,true);
     updateTimer();
   }));
-  toggle.addEventListener('click',()=>{
-    autoplay = !autoplay;
-    if (autoplay) show((current+1)%scenes.length,false);
+  document.addEventListener('multitouch:motion-toggle',e=>{
+    siteMotion = e.detail.enabled;
+    if (siteMotion) {
+      autoplay = preference.matches;
+    } else {
+      contentMotion?.finish();
+      barMotions.forEach(a=>a.finish());
+    }
     updateTimer();
   });
   card.addEventListener('focusin',e=>{
     if (!card.contains(e.relatedTarget)) {
-      if (e.target === toggle && e.target.matches(':focus-visible')) {
-        autoplay = false;
-        updateTimer();
-      } else if (e.target !== toggle) {
-        autoplay = false;
-        updateTimer();
-      }
+      autoplay = false;
+      updateTimer();
     }
   });
   card.addEventListener('pointerenter',e=>{
@@ -391,29 +403,26 @@ document.querySelector("#request-controls").disabled=false;
 })();
 
 (() => {
-  const field = document.querySelector('.gradient-field');
   const control = document.querySelector('#ambient-toggle');
   const label = control.querySelector('.ambient-label');
   const preference = matchMedia('(prefers-reduced-motion: no-preference)');
-  let enabled = true, inView = !('IntersectionObserver' in window);
+  let enabled = true;
   const update = () => {
     const playing = enabled && preference.matches;
-    document.body.dataset.ambient = playing && inView && !document.hidden ? 'running' : 'paused';
+    document.body.dataset.ambient = playing && !document.hidden ? 'running' : 'paused';
     control.hidden = !preference.matches;
     control.dataset.playing = String(playing);
-    const text = playing ? 'Pause background' : 'Play background';
+    const text = playing ? 'Pause motion' : 'Play motion';
     label.textContent = text;
     control.setAttribute('aria-label', text);
   };
-  control.addEventListener('click',()=>{enabled=!enabled;update();});
+  control.addEventListener('click',()=>{
+    enabled=!enabled;
+    update();
+    document.dispatchEvent(new CustomEvent('multitouch:motion-toggle',{detail:{enabled}}));
+  });
   document.addEventListener('visibilitychange',update);
   preference.addEventListener?.('change',update);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries=>{
-      inView=entries.some(entry=>entry.isIntersecting);
-      update();
-    }).observe(field);
-  }
   update();
 })();
 </script></body></html>
