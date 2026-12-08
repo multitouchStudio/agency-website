@@ -4,46 +4,70 @@
 :root{color-scheme:dark;--paper:#111622;--panel:#191f2d;--ink:#f6f4ef;--muted:#c0c6d1;--line:#404858;--accent:#ffac8b;--dark:#19121a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.58 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.3em}a:hover{text-decoration-thickness:2px}button,input,textarea{font:inherit}button{cursor:pointer}button,a,input,textarea,summary{outline-offset:4px}:focus-visible{outline:3px solid #ffd387}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;letter-spacing:-.035em}h1{font-size:clamp(3rem,8vw,6.1rem);max-width:11ch;margin:.18em 0 .25em}h2{font-size:clamp(1.85rem,4vw,3rem);margin-bottom:.35em}h3{font-size:1.45rem}p+p{margin-top:.75rem}.shell{width:min(100% - 2.5rem,68rem);margin:auto}.eyebrow{font:.83rem/1.35 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);font-weight:700}.mast{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line)}.wordmark{color:var(--ink);font-weight:850;letter-spacing:.15em;text-decoration:none}.mast .small{color:var(--muted)}.small{font-size:.94rem;color:var(--muted)}.hero{padding:clamp(3rem,7vw,6rem) 0 2.5rem}.hero>p:last-child{font-size:1.2rem;max-width:42ch;color:var(--muted)}.hero strong{color:var(--ink)}.section{padding:2rem 0 2.7rem;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,1.5fr);gap:1.1rem;margin-top:1rem}.choices{display:grid;gap:.45rem;align-content:start}.choice{padding:.7rem 1rem;text-align:left;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font-weight:650;min-height:46px}.choice:hover{background:#252d3e}.choice[aria-pressed=true]{border-color:var(--accent);background:#3a2a2c;color:#ffd0be}.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(1.1rem,4vw,2rem);min-width:0}.panel h3{margin:.45rem 0 .7rem}.panel p:last-child{margin-top:1rem}.panel strong{color:var(--accent)}.formlayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(1rem,4vw,3rem)}.controls{border:0;margin:0;padding:0;min-inline-size:0}.formlayout h2{max-width:13ch}.formlayout>div>p{color:var(--muted)}label{display:block;font-weight:700;margin:.95rem 0 .28rem}form label:first-child{margin-top:0}input,textarea{display:block;width:100%;min-height:46px;padding:.65rem .8rem;border:1px solid #68758a;border-radius:7px;background:#101520;color:var(--ink)}textarea{min-height:105px;resize:vertical}::placeholder{color:#aeb7c9}.actions{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}.primary,.secondary{min-height:46px;padding:.6rem 1rem;border-radius:8px;font-weight:750}.primary{background:var(--accent);color:var(--dark);border:1px solid var(--accent)}.primary:hover{background:#ffc3ad}.secondary{background:transparent;border:1px solid #8390a3;color:var(--ink)}.secondary:hover{background:#252d3e}#status:not(:empty){margin-bottom:.75rem}#copy-box{margin-bottom:.8rem}.proof{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1em;padding:1.3rem 0 2.3rem;border-top:1px solid var(--line)}.skip{position:absolute;transform:translateY(-130%);padding:.6rem;background:var(--paper)}.skip:focus{transform:none}@media(max-width:660px){.grid,.formlayout{grid-template-columns:1fr}.mast .small{display:none}.hero{padding-top:3rem}.section{padding-bottom:2rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 /* Light editorial styling for a standalone Multitouch tool. */
-:root{color-scheme:light;--paper:#f5f5ed;--panel:#fff;--ink:#17252a;--muted:#46565a;--line:#cad3ce;--accent:#124c3c;--dark:#101e1a}
-body{background:radial-gradient(ellipse 50rem 32rem at 85% 0%,#e2efde 5%,transparent 85%),var(--paper)}
+:root{color-scheme:light;--paper:#fff8f2;--panel:#fff;--ink:#2a1c19;--muted:#69544d;--line:#e9d8cd;--accent:#a4341c;--dark:#2b1813}
+body{background:radial-gradient(ellipse 50rem 32rem at 85% 0%,#ffdbc7 5%,transparent 85%),var(--paper)}
 .shell{width:min(100% - 3rem,72rem)}
-.mast{min-height:70px;padding-block:.9rem;border-color:#bfcac1}
-.wordmark{font-size:.92rem;color:#19362d}
+.mast{min-height:70px;padding-block:.9rem;border-color:#e6cfc2}
+.wordmark{font-size:.92rem;color:#492419}
 .header-link{font-size:.91rem;font-weight:720}
 .hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(1.4rem,5vw,5.3rem);align-items:center;padding:clamp(2.8rem,7vw,6rem) 0 clamp(2.4rem,6vw,5rem)}
 .hero h1{max-width:14ch;font-size:clamp(3.25rem,6.4vw,6.2rem);line-height:.97;letter-spacing:-.075em;margin:.23em 0 .25em}
 .hero-copy>p:not(.eyebrow){max-width:37ch;color:var(--muted);font-size:1.125rem}
-.start{display:inline-flex;align-items:center;min-height:48px;margin-top:1.45rem;padding:.55rem 1rem;border-radius:999px;background:#183a30;color:#fff;font-weight:750;text-decoration:none}
-.start:hover{background:#205447} .hero-break{display:none}
-.example{min-width:0;padding:clamp(1.1rem,3vw,1.85rem);border-radius:22px;background:radial-gradient(circle at 85% 0%,#2b5c4d,transparent 70%),#173b31;color:#f1fff1;box-shadow:0 16px 35px #193d3024;transform:rotate(-2deg)}
-.example .eyebrow{color:#c9ef92}
-.example-window{margin:.75rem 0;border:1px solid #618877;border-radius:12px;padding:1rem}
-.example-bar{display:flex;gap:5px;margin-bottom:1rem}.example-bar i{width:7px;height:7px;border-radius:50%;background:#b3cbb5}
-.example-label,.example-note{font-size:.88rem;color:#d1e4d5}
+.start{display:inline-flex;align-items:center;min-height:48px;margin-top:1.45rem;padding:.55rem 1rem;border-radius:999px;background:#a73319;color:#fff;font-weight:750;text-decoration:none}
+.start:hover{background:#85250f} .hero-break{display:none}
+.example{min-width:0;padding:clamp(1.1rem,3vw,1.85rem);border-radius:22px;background:radial-gradient(circle at 85% 0%,#83432f,transparent 70%),#47261e;color:#fff7f0;box-shadow:0 16px 35px #77351d27;transform:rotate(-2deg)}
+.example .eyebrow{color:#ffad86}
+.example-window{margin:.75rem 0;border:1px solid #a26650;border-radius:12px;padding:1rem}
+.example-bar{display:flex;gap:5px;margin-bottom:1rem}.example-bar i{width:7px;height:7px;border-radius:50%;background:#edaa8c}
+.example-label,.example-note{font-size:.88rem;color:#f3d4c4}
 .example-problem{margin:.25rem 0 0;font-size:clamp(1.4rem,3vw,2.25rem);line-height:1.12;font-weight:760;letter-spacing:-.035em}
-.example-next{display:flex;gap:.7rem;align-items:flex-start;border-top:1px solid #618877;margin-top:.9rem;padding-top:.8rem}
-.example-next span{color:#c9ef92;font-weight:900}
+.example-next{display:flex;gap:.7rem;align-items:flex-start;border-top:1px solid #a26650;margin-top:.9rem;padding-top:.8rem}
+.example-next span{color:#ffad86;font-weight:900}
 .section{padding:clamp(1.9rem,5vw,3.65rem) 0}.section h2{letter-spacing:-.055em}
 .grid{gap:1rem;align-items:start}
-.panel{background:#fff;border-color:#d0dbd1;box-shadow:0 9px 30px #182a1910}
-#result{min-height:14rem;border-left:4px solid #447b62}
-.choice{background:#fff;border-color:#afbdb2;color:#20322c}
-.choice:hover{background:#edf4ec}
-.choice[aria-pressed=true]{border-color:#2c6b53;background:#dceedd;color:#163c31}
-input,textarea{background:#f8faf7;border-color:#879a8d;color:var(--ink)}
-::placeholder{color:#52605a}
-.primary{background:#183a30;color:#fff;border-color:#183a30}
-.primary:hover{background:#205447;border-color:#205447}.secondary{border-color:#63796c}.secondary:hover{background:#edf4ec}
-:focus-visible{outline:3px solid #72500c}.example :focus-visible{outline-color:#ffdb8e}
+.panel{background:#fff;border-color:#ead7cb;box-shadow:0 9px 30px #71301514}
+#result{min-height:14rem;border-left:4px solid #da5b37}
+.choice{background:#fff;border-color:#d8b5a5;color:#412921}
+.choice:hover{background:#fff1e7}
+.choice[aria-pressed=true]{border-color:#bf4327;background:#ffe3d4;color:#732611}
+input,textarea{background:#fffcfa;border-color:#ae8d7d;color:var(--ink)}
+::placeholder{color:#785e53}
+.primary{background:#a73319;color:#fff;border-color:#a73319}
+.primary:hover{background:#85250f;border-color:#85250f}.secondary{border-color:#a06752}.secondary:hover{background:#fff1e7}
+:focus-visible{outline:3px solid #a4341c}.example :focus-visible{outline-color:#ffdb8e}
 @media(max-width:720px){.shell{width:min(100% - 2rem,72rem)}.hero{grid-template-columns:1fr;gap:1.75rem}.hero h1{font-size:clamp(3rem,11vw,4.55rem)}.example{transform:none;width:min(100%,28rem)}.section .grid,.formlayout{grid-template-columns:1fr}#result{min-height:0}}
+
+.start,.primary{background:linear-gradient(150deg,#c04829,#9d2a12);box-shadow:0 5px 13px #9d2a1230}
+.start:hover,.primary:hover{background:#84220f}
+.example{position:relative;isolation:isolate;overflow:hidden}
+.example::before{position:absolute;content:"";inset:0;z-index:-1;background:linear-gradient(120deg,transparent 28%,#ffb49225 51%,transparent 72%);transform:translateX(-120%);pointer-events:none}
+.choice{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.choice::after{content:"";flex:none;width:9px;height:9px;border:1px solid #b99584;border-radius:50%}
+.choice[aria-pressed=true]::after{background:#b73d21;border-color:#b73d21;box-shadow:0 0 0 3px #f7c4ac}
+.chat-jump{scroll-margin-top:1rem}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .hero-copy>*{animation:rise .58s cubic-bezier(.21,.8,.29,1) both}
+  .hero-copy>h1{animation-delay:60ms}
+  .hero-copy>p:not(.eyebrow){animation-delay:120ms}
+  .hero-copy>.start{animation-delay:180ms}
+  .example{animation:card-enter .72s .11s cubic-bezier(.21,.8,.29,1) both}
+  .example::before{animation:card-glint .95s .53s ease-out both}
+  .start,.primary,.secondary,.choice{transition:transform .18s ease-out,background-color .18s ease-out,border-color .18s ease-out,box-shadow .18s ease-out}
+  @media(hover:hover){.start:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 8px 16px #9d2a123b}.choice:hover{transform:translateX(2px)}}
+  .start:active,.primary:active,.secondary:active,.choice:active{transform:translateY(1px)}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes card-enter{from{opacity:0;translate:0 16px;scale:.975}to{opacity:1;translate:0 0;scale:1}}
+  @keyframes card-glint{from{transform:translateX(-120%)}to{transform:translateX(125%)}}
+}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="wordmark" href="https://multitouch.studio/">MULTITOUCH</a><a class="header-link" href="#request">Ask Elli</a></header>
 <main id="main" class="shell">
 <section class="hero" aria-labelledby="title"><div class="hero-copy"><p class="eyebrow">Multitouch · Shopify Fix Finder</p><h1 id="title">Find one thing<br class="hero-break"> to fix on your Shopify store.</h1><p>Pick a problem and get a practical check you can run today. No email needed.</p><a class="start" href="#choose">Find my next fix</a></div><div class="example" aria-label="Example check"><p class="eyebrow">An example</p><div class="example-window"><div class="example-bar" aria-hidden="true"><i></i><i></i><i></i></div><p class="example-label">Symptom</p><p class="example-problem">Slow product pages</p><div class="example-next"><span aria-hidden="true">✓</span><p>Check whether your main product image is slowing the page.</p></div></div><p class="example-note">One symptom. One practical next move.</p></div></section>
-<section class="section" aria-labelledby="choose"><h2 id="choose">What isn’t working?</h2><p class="small">Choose the symptom closest to what you’re seeing.</p>
+<section class="section" aria-labelledby="choose"><h2 id="choose" class="chat-jump" tabindex="-1">What isn’t working?</h2><p class="small">Choose the symptom closest to what you’re seeing.</p>
 <div class="grid"><div class="choices" id="choices" role="group" aria-label="Shopify symptoms"></div><div class="panel" id="result" aria-live="polite" aria-atomic="true"><p class="eyebrow">Your quick check</p><h3>Start with the symptom</h3><p>A practical next step will appear here.</p></div></div>
 <noscript><p>Turn on JavaScript for the guided checks, or <a href="mailto:elli@multitouch.studio">email Elli</a> with your public store URL and what is going wrong.</p></noscript></section>
-<section class="section formlayout" aria-labelledby="request"><div><p class="eyebrow">One issue at a time</p><h2 id="request">Want a second pair of eyes?</h2><p>Send one issue and a public store link. For requests I can assess from the storefront, I’ll share one practical recommendation. If it needs deeper investigation, I’ll tell you before any paid work.</p></div>
+<section class="section formlayout" aria-labelledby="request"><div><p class="eyebrow">One issue at a time</p><h2 id="request" class="chat-jump" tabindex="-1">Want a second pair of eyes?</h2><p>Send one issue and a public store link. For requests I can assess from the storefront, I’ll share one practical recommendation. If it needs deeper investigation, I’ll tell you before any paid work.</p></div>
 <form id="lead" class="panel" method="post"><fieldset id="request-controls" class="controls" aria-label="Review request" disabled><label for="store">Public store or page link</label><input id="store" name="store" type="text" inputmode="url" autocomplete="url" required maxlength="300" placeholder="yourstore.com/products/example" aria-describedby="privacy">
 <label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160">
 <label for="issue">What’s going wrong?</label><textarea id="issue" name="issue" required maxlength="650" placeholder="What did you expect to happen, and what happened instead?"></textarea>
@@ -60,7 +84,7 @@ const checks = [
 {key:"theme",label:"A theme section is hard to update",title:"Find where the change actually lives",test:"In your theme editor, preview the affected page and select the section. Look for a setting for the content you need to update, and note which template the page uses. Preview only; don’t publish a change.",next:"If the setting doesn’t exist, ask for a reusable section control rather than a one-off hardcoded edit."},
 {key:"access",label:"A control is difficult to use",title:"Try the storefront without a mouse",test:"On desktop, use Tab and Shift+Tab to move through the main navigation and product page. Check whether you can always tell where focus is and reach the variant picker and add-to-cart control.",next:"Record the first control you can’t reach, identify, or operate. This quick check isn’t a full accessibility audit."}
 ];
-let chosen = null;
+let chosen = null, reveal = null;
 const choices=document.querySelector("#choices"), result=document.querySelector("#result"), form=document.querySelector("#lead"), store=document.querySelector("#store"), email=document.querySelector("#email"), issue=document.querySelector("#issue"), status=document.querySelector("#status"), copyBox=document.querySelector("#copy-box"), copyText=document.querySelector("#copy-text");
 for (const check of checks) {
   const button=document.createElement("button"); button.type="button"; button.className="choice";
@@ -75,6 +99,10 @@ for (const check of checks) {
     if(!next){next=document.createElement("p"); next.className="next"; result.append(next);}
     const bold=document.createElement("strong"); bold.textContent="What to do next: ";
     next.replaceChildren(bold,check.next);
+    if (typeof result.animate === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      reveal?.cancel();
+      reveal=result.animate([{opacity:.68,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:210,easing:'cubic-bezier(.21,.8,.29,1)'});
+    }
   });
   choices.append(button);
 }
