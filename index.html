@@ -90,11 +90,37 @@ input,textarea{background:#fffcfa;border-color:#ae8d7d;color:var(--ink)}
   @keyframes check-in{from{transform:scale(.7);opacity:.45}to{transform:scale(1);opacity:1}}
   @keyframes section-lift{from{transform:translateY(10px);opacity:.72}to{transform:translateY(0);opacity:1}}
 }
+
+/* multitouch-demo-loop */
+.example{overflow:hidden}
+.example::before{border-radius:inherit}
+.demo-body{position:relative;min-height:12.2rem}
+.demo-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem .65rem;align-items:center}
+.demo-pause,.demo-pick{color:#fff7f0;background:#47261e;border:1px solid #d48b6b;border-radius:7px;font:700 .85rem/1.2 system-ui,sans-serif;padding:.45rem .58rem;min-height:38px}
+.demo-pause{font-weight:650}
+.demo-picks{display:flex;flex-wrap:wrap;gap:.4rem}
+.demo-pick{flex:1;min-width:3.25rem;text-align:center}
+.demo-pick[aria-pressed=true]{background:#ffd1b8;color:#442419;border-color:#ffd1b8}
+.demo-pause:hover,.demo-pick:not([aria-pressed=true]):hover{background:#6d392b}
+.demo-pause[hidden],.demo-controls[hidden]{display:none}
+.demo-body .example-problem{min-height:2.2em}
+.demo-body .example-next p{min-height:3em}
+.example-trace i{width:var(--fill)}
+.demo-timer{height:3px;margin:.7rem .15rem 0;border-radius:999px;background:#6e4336;overflow:hidden}
+.demo-timer[hidden]{display:block;visibility:hidden}
+.demo-timer span{display:block;width:100%;height:100%;background:#ffc2a1;transform:scaleX(0);transform-origin:left}
+@media(prefers-reduced-motion:no-preference){
+  .example:focus-within{transform:none}
+  .demo-pick,.demo-pause{transition:background-color .18s,color .18s,border-color .18s;min-height:40px}
+  .demo-pick:active,.demo-pause:active{transform:translateY(1px)}
+}
+@media(prefers-reduced-motion:reduce){.demo-timer,.demo-timer[hidden]{display:none}.example{transform:none}}
+@media(max-width:720px){.demo-body{min-height:0}.demo-body .example-problem{min-height:2.05em}.demo-body .example-next p{min-height:4.75em}.demo-pause,.demo-pick{min-height:44px}}
 </style></head><body>
 <div class="motion-progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="wordmark" href="/">MULTITOUCH</a><a class="header-link" href="#request">Ask Elli</a></header>
 <main id="main" class="shell">
-<section class="hero" aria-labelledby="title"><div class="hero-copy"><p class="eyebrow">Multitouch · Shopify Fix Finder</p><h1 id="title">Find one thing<br class="hero-break"> to fix on your Shopify store.</h1><p>Pick a problem and get a practical check you can run today. No email needed.</p><a class="start" href="#choose">Find my next fix</a></div><div class="example" aria-label="Example check"><div class="example-window"><div class="example-bar" aria-hidden="true"><i></i><i></i><i></i></div><p class="example-label">Symptom</p><p class="example-problem">Slow product pages</p><div class="example-next"><span aria-hidden="true">✓</span><p>Check whether your main product image is slowing the page.</p></div><div class="example-trace" aria-hidden="true"><i></i><i></i><i></i></div></div></div></section>
+<section class="hero" aria-labelledby="title"><div class="hero-copy"><p class="eyebrow">Multitouch · Shopify Fix Finder</p><h1 id="title">Find one thing<br class="hero-break"> to fix on your Shopify store.</h1><p>Pick a problem and get a practical check you can run today. No email needed.</p><a class="start" href="#choose">Find my next fix</a></div><div class="example" role="group" aria-label="Example Shopify fixes"><div class="demo-toolbar"><p class="eyebrow">Fix preview</p><button class="demo-pause" type="button" id="demo-toggle" hidden>Pause demo</button></div><div class="example-window"><div class="example-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="demo-body" aria-live="off" aria-atomic="true"><p class="example-label">Symptom</p><p class="example-problem" id="demo-problem">Slow product pages</p><div class="example-next"><span aria-hidden="true">✓</span><p id="demo-tip">Check whether your main product image is slowing the page.</p></div><div class="example-trace" aria-hidden="true"><i></i><i></i><i></i></div></div></div><div class="demo-controls" hidden><div class="demo-picks" role="group" aria-label="Choose a demo example"><button class="demo-pick" type="button" aria-pressed="true">Speed</button><button class="demo-pick" type="button" aria-pressed="false">Cart</button><button class="demo-pick" type="button" aria-pressed="false">Theme</button></div><div class="demo-timer" aria-hidden="true" hidden><span></span></div></div></div></section>
 <section class="section" aria-labelledby="choose"><h2 id="choose" class="chat-jump" tabindex="-1">What isn’t working?</h2><p class="small">Choose the symptom closest to what you’re seeing.</p>
 <div class="grid"><div class="choices" id="choices" role="group" aria-label="Shopify symptoms"></div><div class="panel" id="result" aria-live="polite" aria-atomic="true"><p class="eyebrow">Your quick check</p><h3>Start with the symptom</h3><p>A practical next step will appear here.</p></div></div>
 <noscript><p>Turn on JavaScript for the guided checks, or <a href="mailto:elli@multitouch.studio">email Elli</a> with your public store URL and what is going wrong.</p></noscript></section>
@@ -232,4 +258,105 @@ document.querySelector("#request-controls").disabled=false;
 })();
 
 
+
+(() => {
+  const card = document.querySelector('.example');
+  const body = card.querySelector('.demo-body');
+  const title = card.querySelector('#demo-problem');
+  const tip = card.querySelector('#demo-tip');
+  const controls = card.querySelector('.demo-controls');
+  const timerBar = card.querySelector('.demo-timer span');
+  const timerTrack = timerBar.parentElement;
+  const toggle = card.querySelector('#demo-toggle');
+  const buttons = Array.from(card.querySelectorAll('.demo-pick'));
+  const bars = Array.from(card.querySelectorAll('.example-trace i'));
+  const preference = matchMedia('(prefers-reduced-motion: no-preference)');
+  const scenes = [
+    {title:'Slow product pages', tip:'Check whether your main product image is slowing the page.', bars:[84,50,67]},
+    {title:'Cart and drawer disagree', tip:'Try the same product variant in the cart drawer and on the full cart page.', bars:[52,86,61]},
+    {title:'A theme section is hard to edit', tip:'Check whether the theme editor exposes a setting before editing the code.', bars:[67,43,82]}
+  ];
+  const interval = 5400;
+  let current = 0, autoplay = preference.matches, onscreen = !('IntersectionObserver' in window), hovering = false;
+  let time = null, timerMotion = null, contentMotion = null, barMotions = [];
+  function show(index, announce) {
+    current = index;
+    const item = scenes[index];
+    body.setAttribute('aria-live', announce?'polite':'off');
+    title.textContent = item.title;
+    tip.textContent = item.tip;
+    buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i===index)));
+    bars.forEach((bar,i) => bar.style.setProperty('--fill', item.bars[i]+'%'));
+    contentMotion?.cancel();
+    barMotions.forEach(a => a.cancel());
+    if (preference.matches && typeof body.animate === 'function') {
+      contentMotion = body.animate([{opacity:.32,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.18,.72,.27,1)'});
+      barMotions = bars.map((bar,i) => bar.animate([{transform:'scaleX(.18)'},{transform:'scaleX(1)'}],{duration:420,delay:i*60,fill:'backwards',easing:'cubic-bezier(.18,.75,.25,1)'}));
+    }
+  }
+  function stopTimer() {
+    clearTimeout(time);
+    time = null;
+    timerMotion?.cancel();
+    timerMotion = null;
+  }
+  function updateTimer() {
+    stopTimer();
+    toggle.hidden = !preference.matches;
+    toggle.textContent = autoplay?'Pause demo':'Play demo';
+    const running = autoplay && preference.matches && onscreen && !hovering && !document.hidden;
+    timerTrack.hidden = !running;
+    if (!running) return;
+    if (typeof timerBar.animate === 'function') {
+      timerMotion = timerBar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:interval,fill:'forwards'});
+    }
+    time = setTimeout(() => {
+      show((current+1)%scenes.length,false);
+      updateTimer();
+    },interval);
+  }
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+    autoplay = false;
+    show(index,true);
+    updateTimer();
+  }));
+  toggle.addEventListener('click',()=>{
+    autoplay = !autoplay;
+    if (autoplay) show((current+1)%scenes.length,false);
+    updateTimer();
+  });
+  card.addEventListener('focusin',e=>{
+    if (!card.contains(e.relatedTarget)) {
+      if (e.target === toggle && e.target.matches(':focus-visible')) {
+        autoplay = false;
+        updateTimer();
+      } else if (e.target !== toggle) {
+        autoplay = false;
+        updateTimer();
+      }
+    }
+  });
+  card.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='mouse'){hovering=true;updateTimer();}
+  },{passive:true});
+  card.addEventListener('pointerleave',()=>{
+    hovering=false;updateTimer();
+  },{passive:true});
+  document.addEventListener('visibilitychange',updateTimer);
+  preference.addEventListener?.('change',()=>{
+    autoplay=false;
+    contentMotion?.cancel();
+    barMotions.forEach(a=>a.cancel());
+    updateTimer();
+  });
+  if('IntersectionObserver' in window){
+    const observer = new IntersectionObserver(entries=>{
+      onscreen=entries.some(x=>x.isIntersecting && x.intersectionRatio>=.25);
+      updateTimer();
+    },{threshold:[0,.25]});
+    observer.observe(card);
+  }
+  controls.hidden=false;
+  updateTimer();
+})();
 </script></body></html>
