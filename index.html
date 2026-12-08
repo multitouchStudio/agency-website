@@ -116,9 +116,39 @@ input,textarea{background:#fffcfa;border-color:#ae8d7d;color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){.demo-timer,.demo-timer[hidden]{display:none}.example{transform:none}}
 @media(max-width:720px){.demo-body{min-height:0}.demo-body .example-problem{min-height:2.05em}.demo-body .example-next p{min-height:4.75em}.demo-pause,.demo-pick{min-height:44px}}
+
+/* multitouch-ambient-gradient */
+body{position:relative;background:var(--paper)}
+.gradient-field{position:absolute;inset:0 0 auto;height:clamp(36rem,91vh,61rem);overflow:hidden;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 52% 2%,#fff0e4 0%,transparent 69%);
+  -webkit-mask-image:linear-gradient(#000 0%,#000 37%,#000c 56%,transparent 99%);
+  mask-image:linear-gradient(#000 0%,#000 37%,#000c 56%,transparent 99%)}
+.gradient-field i{position:absolute;display:block;height:clamp(19rem,55vw,48rem);width:clamp(22rem,64vw,60rem);border-radius:50%;transform-origin:center}
+.gradient-field .ambient-apricot{top:-15%;left:37%;background:radial-gradient(ellipse,#ffb181 0%,#ffc4a4 26%,#ffd8c3a8 45%,transparent 71%);opacity:.72}
+.gradient-field .ambient-peach{top:-24%;left:-20%;width:clamp(24rem,75vw,70rem);background:radial-gradient(ellipse,#ffe1a3 0%,#ffcead 28%,#ffe4ce91 49%,transparent 73%);opacity:.72}
+.gradient-field .ambient-rose{top:6%;left:62%;background:radial-gradient(ellipse,#ff997f 0%,#ffb1a7bc 32%,#ffcfb47f 49%,transparent 73%);opacity:.48}
+.mast,#main{position:relative;z-index:1}.skip{z-index:25}
+.header-actions{display:flex;align-items:center;gap:clamp(.35rem,2vw,1rem)}
+.ambient-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.42rem;min-height:42px;min-width:42px;padding:.36rem .65rem;border:1px solid #b97461;border-radius:999px;background:#fff7efc9;color:#79321f;font-size:.82rem;font-weight:700;line-height:1.16}
+.ambient-toggle[hidden]{display:none}
+.ambient-toggle:hover{background:#fffaf6;border-color:#8d452e}
+.ambient-toggle svg{width:13px;height:13px;flex:none;fill:currentColor}
+.ambient-toggle[data-playing="true"] .ambient-play,.ambient-toggle[data-playing="false"] .ambient-pause{display:none}
+@media(max-width:520px){.ambient-toggle{min-width:44px;min-height:44px}.ambient-toggle .ambient-label{display:none}}
+@media(prefers-reduced-motion:no-preference){
+  .gradient-field .ambient-apricot{animation:ambient-apricot-drift 19s cubic-bezier(.47,.12,.53,.91) infinite alternate both paused}
+  .gradient-field .ambient-peach{animation:ambient-peach-drift 23s cubic-bezier(.44,.1,.56,.93) infinite alternate both paused}
+  .gradient-field .ambient-rose{animation:ambient-rose-drift 17s cubic-bezier(.46,.1,.54,.9) infinite alternate both paused}
+  body[data-ambient="running"] .gradient-field i{animation-play-state:running}
+  .ambient-toggle{transition:background-color .18s,border-color .18s}
+  @keyframes ambient-apricot-drift{0%{transform:translate3d(5%,-13%,0) scale(.94)}100%{transform:translate3d(-37%,25%,0) scale(1.15)}}
+  @keyframes ambient-peach-drift{0%{transform:translate3d(-12%,4%,0) scale(1.12)}100%{transform:translate3d(40%,-17%,0) scale(.94)}}
+  @keyframes ambient-rose-drift{0%{transform:translate3d(17%,14%,0) scale(.93)}100%{transform:translate3d(-22%,-15%,0) scale(1.18)}}
+}
 </style></head><body>
 <div class="motion-progress" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="wordmark" href="/">MULTITOUCH</a><a class="header-link" href="#request">Ask Elli</a></header>
+<div class="gradient-field" aria-hidden="true"><i class="ambient-apricot"></i><i class="ambient-peach"></i><i class="ambient-rose"></i></div>
+<a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="wordmark" href="/">MULTITOUCH</a><div class="header-actions"><button id="ambient-toggle" class="ambient-toggle" type="button" aria-label="Pause background" data-playing="true" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path class="ambient-pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/><path class="ambient-play" d="M4 2l10 6-10 6z"/></svg><span class="ambient-label">Pause background</span></button><a class="header-link" href="#request">Ask Elli</a></div></header>
 <main id="main" class="shell">
 <section class="hero" aria-labelledby="title"><div class="hero-copy"><p class="eyebrow">Multitouch · Shopify Fix Finder</p><h1 id="title">Find one thing<br class="hero-break"> to fix on your Shopify store.</h1><p>Pick a problem and get a practical check you can run today. No email needed.</p><a class="start" href="#choose">Find my next fix</a></div><div class="example" role="group" aria-label="Example Shopify fixes"><div class="demo-toolbar"><p class="eyebrow">Fix preview</p><button class="demo-pause" type="button" id="demo-toggle" hidden>Pause demo</button></div><div class="example-window"><div class="example-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="demo-body" aria-live="off" aria-atomic="true"><p class="example-label">Symptom</p><p class="example-problem" id="demo-problem">Slow product pages</p><div class="example-next"><span aria-hidden="true">✓</span><p id="demo-tip">Check whether your main product image is slowing the page.</p></div><div class="example-trace" aria-hidden="true"><i></i><i></i><i></i></div></div></div><div class="demo-controls" hidden><div class="demo-picks" role="group" aria-label="Choose a demo example"><button class="demo-pick" type="button" aria-pressed="true">Speed</button><button class="demo-pick" type="button" aria-pressed="false">Cart</button><button class="demo-pick" type="button" aria-pressed="false">Theme</button></div><div class="demo-timer" aria-hidden="true" hidden><span></span></div></div></div></section>
 <section class="section" aria-labelledby="choose"><h2 id="choose" class="chat-jump" tabindex="-1">What isn’t working?</h2><p class="small">Choose the symptom closest to what you’re seeing.</p>
@@ -358,5 +388,32 @@ document.querySelector("#request-controls").disabled=false;
   }
   controls.hidden=false;
   updateTimer();
+})();
+
+(() => {
+  const field = document.querySelector('.gradient-field');
+  const control = document.querySelector('#ambient-toggle');
+  const label = control.querySelector('.ambient-label');
+  const preference = matchMedia('(prefers-reduced-motion: no-preference)');
+  let enabled = true, inView = !('IntersectionObserver' in window);
+  const update = () => {
+    const playing = enabled && preference.matches;
+    document.body.dataset.ambient = playing && inView && !document.hidden ? 'running' : 'paused';
+    control.hidden = !preference.matches;
+    control.dataset.playing = String(playing);
+    const text = playing ? 'Pause background' : 'Play background';
+    label.textContent = text;
+    control.setAttribute('aria-label', text);
+  };
+  control.addEventListener('click',()=>{enabled=!enabled;update();});
+  document.addEventListener('visibilitychange',update);
+  preference.addEventListener?.('change',update);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries=>{
+      inView=entries.some(entry=>entry.isIntersecting);
+      update();
+    }).observe(field);
+  }
+  update();
 })();
 </script></body></html>
