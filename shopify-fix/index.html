@@ -1,1 +1,395 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify Fix Finder · Multitouch</title><link rel="canonical" href="https://multitouch.studio/"><script>location.replace("/" + location.search + location.hash);</script><noscript><meta http-equiv="refresh" content="0;url=/"></noscript></head><body><p>The Shopify Fix Finder has moved to the <a href="/">Multitouch homepage</a>.</p></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script id="clean-referral-url">
+(() => {
+  const parts = location.search.slice(1).split('&');
+  const kept = parts.filter((part) => !new URLSearchParams(part).getAll('utm_source').some((source) => /^chatgpt\.com$/i.test(source)));
+  if (kept.length === parts.length) return;
+  const query = kept.join('&');
+  history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash);
+})();
+</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Find one practical fix for your Shopify store. Get a quick self-check, or ask Elli at Multitouch for a second opinion."><link rel="canonical" href="https://multitouch.studio/shopify-fix/"><title>Shopify Fix Finder · Multitouch</title>
+<style>
+:root{color-scheme:dark;--paper:#111622;--panel:#191f2d;--ink:#f6f4ef;--muted:#c0c6d1;--line:#404858;--accent:#ffac8b;--dark:#19121a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.58 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:.3em}a:hover{text-decoration-thickness:2px}button,input,textarea{font:inherit}button{cursor:pointer}button,a,input,textarea,summary{outline-offset:4px}:focus-visible{outline:3px solid #ffd387}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;letter-spacing:-.035em}h1{font-size:clamp(3rem,8vw,6.1rem);max-width:11ch;margin:.18em 0 .25em}h2{font-size:clamp(1.85rem,4vw,3rem);margin-bottom:.35em}h3{font-size:1.45rem}p+p{margin-top:.75rem}.shell{width:min(100% - 2.5rem,68rem);margin:auto}.eyebrow{font:.83rem/1.35 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);font-weight:700}.mast{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line)}.wordmark{color:var(--ink);font-weight:850;letter-spacing:.15em;text-decoration:none}.mast .small{color:var(--muted)}.small{font-size:.94rem;color:var(--muted)}.hero{padding:clamp(3rem,7vw,6rem) 0 2.5rem}.hero>p:last-child{font-size:1.2rem;max-width:42ch;color:var(--muted)}.hero strong{color:var(--ink)}.section{padding:2rem 0 2.7rem;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:minmax(13rem,1fr) minmax(0,1.5fr);gap:1.1rem;margin-top:1rem}.choices{display:grid;gap:.45rem;align-content:start}.choice{padding:.7rem 1rem;text-align:left;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font-weight:650;min-height:46px}.choice:hover{background:#252d3e}.choice[aria-pressed=true]{border-color:var(--accent);background:#3a2a2c;color:#ffd0be}.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(1.1rem,4vw,2rem);min-width:0}.panel h3{margin:.45rem 0 .7rem}.panel p:last-child{margin-top:1rem}.panel strong{color:var(--accent)}.formlayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(1rem,4vw,3rem)}.controls{border:0;margin:0;padding:0;min-inline-size:0}.formlayout h2{max-width:13ch}.formlayout>div>p{color:var(--muted)}label{display:block;font-weight:700;margin:.95rem 0 .28rem}form label:first-child{margin-top:0}input,textarea{display:block;width:100%;min-height:46px;padding:.65rem .8rem;border:1px solid #68758a;border-radius:7px;background:#101520;color:var(--ink)}textarea{min-height:105px;resize:vertical}::placeholder{color:#aeb7c9}.actions{display:flex;gap:.65rem;flex-wrap:wrap;margin:1rem 0}.primary,.secondary{min-height:46px;padding:.6rem 1rem;border-radius:8px;font-weight:750}.primary{background:var(--accent);color:var(--dark);border:1px solid var(--accent)}.primary:hover{background:#ffc3ad}.secondary{background:transparent;border:1px solid #8390a3;color:var(--ink)}.secondary:hover{background:#252d3e}#status:not(:empty){margin-bottom:.75rem}#copy-box{margin-bottom:.8rem}.proof{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1em;padding:1.3rem 0 2.3rem;border-top:1px solid var(--line)}.skip{position:absolute;transform:translateY(-130%);padding:.6rem;background:var(--paper)}.skip:focus{transform:none}@media(max-width:660px){.grid,.formlayout{grid-template-columns:1fr}.mast .small{display:none}.hero{padding-top:3rem}.section{padding-bottom:2rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Light editorial styling for a standalone Multitouch tool. */
+:root{color-scheme:light;--paper:#fff8f2;--panel:#fff;--ink:#2a1c19;--muted:#69544d;--line:#e9d8cd;--accent:#a4341c;--dark:#2b1813}
+body{background:radial-gradient(ellipse 50rem 32rem at 85% 0%,#ffdbc7 5%,transparent 85%),var(--paper)}
+.shell{width:min(100% - 3rem,72rem)}
+.mast{min-height:70px;padding-block:.9rem;border-color:#e6cfc2}
+.wordmark{font-size:.92rem;color:#492419}
+.header-link{font-size:.91rem;font-weight:720}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(1.4rem,5vw,5.3rem);align-items:center;padding:clamp(2.8rem,7vw,6rem) 0 clamp(2.4rem,6vw,5rem)}
+.hero h1{max-width:14ch;font-size:clamp(3.25rem,6.4vw,6.2rem);line-height:.97;letter-spacing:-.075em;margin:.23em 0 .25em}
+.hero-copy>p:not(.eyebrow){max-width:37ch;color:var(--muted);font-size:1.125rem}
+.start{display:inline-flex;align-items:center;min-height:48px;margin-top:1.45rem;padding:.55rem 1rem;border-radius:999px;background:#a73319;color:#fff;font-weight:750;text-decoration:none}
+.start:hover{background:#85250f} .hero-break{display:none}
+.example{min-width:0;padding:clamp(1.1rem,3vw,1.85rem);border-radius:22px;background:radial-gradient(circle at 85% 0%,#83432f,transparent 70%),#47261e;color:#fff7f0;box-shadow:0 16px 35px #77351d27;transform:rotate(-2deg)}
+.example .eyebrow{color:#ffad86}
+.example-window{margin:.75rem 0;border:1px solid #a26650;border-radius:12px;padding:1rem}
+.example-bar{display:flex;gap:5px;margin-bottom:1rem}.example-bar i{width:7px;height:7px;border-radius:50%;background:#edaa8c}
+.example-label,.example-note{font-size:.88rem;color:#f3d4c4}
+.example-problem{margin:.25rem 0 0;font-size:clamp(1.4rem,3vw,2.25rem);line-height:1.12;font-weight:760;letter-spacing:-.035em}
+.example-next{display:flex;gap:.7rem;align-items:flex-start;border-top:1px solid #a26650;margin-top:.9rem;padding-top:.8rem}
+.example-next span{color:#ffad86;font-weight:900}
+.section{padding:clamp(1.9rem,5vw,3.65rem) 0}.section h2{letter-spacing:-.055em}
+.grid{gap:1rem;align-items:start}
+.panel{background:#fff;border-color:#ead7cb;box-shadow:0 9px 30px #71301514}
+#result{min-height:14rem;border-left:4px solid #da5b37}
+.choice{background:#fff;border-color:#d8b5a5;color:#412921}
+.choice:hover{background:#fff1e7}
+.choice[aria-pressed=true]{border-color:#bf4327;background:#ffe3d4;color:#732611}
+input,textarea{background:#fffcfa;border-color:#ae8d7d;color:var(--ink)}
+::placeholder{color:#785e53}
+.primary{background:#a73319;color:#fff;border-color:#a73319}
+.primary:hover{background:#85250f;border-color:#85250f}.secondary{border-color:#a06752}.secondary:hover{background:#fff1e7}
+:focus-visible{outline:3px solid #a4341c}.example :focus-visible{outline-color:#ffdb8e}
+@media(max-width:720px){.shell{width:min(100% - 2rem,72rem)}.hero{grid-template-columns:1fr;gap:1.75rem}.hero h1{font-size:clamp(3rem,11vw,4.55rem)}.example{transform:none;width:min(100%,28rem)}.section .grid,.formlayout{grid-template-columns:1fr}#result{min-height:0}}
+
+.start,.primary{background:linear-gradient(150deg,#c04829,#9d2a12);box-shadow:0 5px 13px #9d2a1230}
+.start:hover,.primary:hover{background:#84220f}
+.example{position:relative;isolation:isolate;overflow:hidden}
+.example::before{position:absolute;content:"";inset:0;z-index:-1;background:linear-gradient(120deg,transparent 28%,#ffb49225 51%,transparent 72%);transform:translateX(-120%);pointer-events:none}
+.choice{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.choice::after{content:"";flex:none;width:9px;height:9px;border:1px solid #b99584;border-radius:50%}
+.choice[aria-pressed=true]::after{background:#b73d21;border-color:#b73d21;box-shadow:0 0 0 3px #f7c4ac}
+.chat-jump{scroll-margin-top:1rem}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .hero-copy>*{animation:rise .58s cubic-bezier(.21,.8,.29,1) both}
+  .hero-copy>h1{animation-delay:60ms}
+  .hero-copy>p:not(.eyebrow){animation-delay:120ms}
+  .hero-copy>.start{animation-delay:180ms}
+  .example{animation:card-enter .72s .11s cubic-bezier(.21,.8,.29,1) both}
+  .example::before{animation:card-glint .95s .53s ease-out both}
+  .start,.primary,.secondary,.choice{transition:transform .18s ease-out,background-color .18s ease-out,border-color .18s ease-out,box-shadow .18s ease-out}
+  @media(hover:hover){.start:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 8px 16px #9d2a123b}.choice:hover{transform:translateX(2px)}}
+  .start:active,.primary:active,.secondary:active,.choice:active{transform:translateY(1px)}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes card-enter{from{opacity:0;translate:0 16px;scale:.975}to{opacity:1;translate:0 0;scale:1}}
+  @keyframes card-glint{from{transform:translateX(-120%)}to{transform:translateX(125%)}}
+}
+
+/* multitouch-motion-v2: motion is opt-in to the OS preference. */
+.motion-progress{display:none}
+.example-trace{display:grid;gap:.32rem;border-top:1px solid #a26650;margin-top:.8rem;padding-top:.7rem}
+.example-trace i{display:block;width:var(--fill);height:4px;border-radius:999px;background:linear-gradient(90deg,#ff8b5b,#ffd0b7);transform-origin:left}
+.example-trace i:nth-child(1){--fill:84%;--delay:580ms}
+.example-trace i:nth-child(2){--fill:50%;--delay:705ms}
+.example-trace i:nth-child(3){--fill:67%;--delay:830ms}
+@media(prefers-reduced-motion:no-preference){
+  .motion-progress{display:block;position:fixed;inset:0 0 auto;height:3px;z-index:20;pointer-events:none;background:linear-gradient(90deg,#ffe0cb,#ef774d 54%,#b03219);transform:scaleX(var(--scroll-progress,0));transform-origin:left}
+  .example-trace i{animation:trace-in .48s var(--delay) cubic-bezier(.24,.82,.3,1) both}
+  .example-next span{display:inline-block;animation:check-in .46s .87s cubic-bezier(.17,.84,.35,1.22) both}
+  .section.motion-entered{animation:section-lift .42s cubic-bezier(.24,.82,.3,1) both}
+  .choice::after{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease}
+  @media(hover:hover) and (pointer:fine) and (min-width:721px){
+    .example{transform:perspective(900px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) rotate(-2deg);transition:transform .23s cubic-bezier(.2,.7,.25,1),box-shadow .23s ease}
+    .example:hover{box-shadow:0 23px 44px #77351d3c}
+  }
+  @keyframes trace-in{from{transform:scaleX(.08);opacity:.45}to{transform:scaleX(1);opacity:1}}
+  @keyframes check-in{from{transform:scale(.7);opacity:.45}to{transform:scale(1);opacity:1}}
+  @keyframes section-lift{from{transform:translateY(10px);opacity:.72}to{transform:translateY(0);opacity:1}}
+}
+
+/* multitouch-demo-loop */
+.example{overflow:hidden}
+.example::before{border-radius:inherit}
+.demo-body{position:relative;min-height:12.2rem}
+.demo-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem .65rem;align-items:center}
+.demo-pick{color:#fff7f0;background:#47261e;border:1px solid #d48b6b;border-radius:7px;font:700 .85rem/1.2 system-ui,sans-serif;padding:.45rem .58rem;min-height:38px}
+.demo-picks{display:flex;flex-wrap:wrap;gap:.4rem}
+.demo-pick{flex:1;min-width:3.25rem;text-align:center}
+.demo-pick[aria-pressed=true]{background:#ffd1b8;color:#442419;border-color:#ffd1b8}
+.demo-pick:not([aria-pressed=true]):hover{background:#6d392b}
+.demo-controls[hidden]{display:none}
+.demo-body .example-problem{min-height:2.2em}
+.demo-body .example-next p{min-height:3em}
+.example-trace i{width:var(--fill)}
+.demo-timer{height:3px;margin:.7rem .15rem 0;border-radius:999px;background:#6e4336;overflow:hidden}
+.demo-timer[hidden]{display:block;visibility:hidden}
+.demo-timer span{display:block;width:100%;height:100%;background:#ffc2a1;transform:scaleX(0);transform-origin:left}
+@media(prefers-reduced-motion:no-preference){
+  .example:focus-within{transform:none}
+  .demo-pick{transition:background-color .18s,color .18s,border-color .18s;min-height:40px}
+  .demo-pick:active{transform:translateY(1px)}
+}
+@media(prefers-reduced-motion:reduce){.demo-timer,.demo-timer[hidden]{display:none}.example{transform:none}}
+@media(max-width:720px){.demo-body{min-height:0}.demo-body .example-problem{min-height:2.05em}.demo-body .example-next p{min-height:4.75em}.demo-pick{min-height:44px}}
+
+/* multitouch-ambient-gradient */
+body{position:relative;background:var(--paper)}
+.gradient-field{position:absolute;inset:0 0 auto;height:clamp(36rem,91vh,61rem);overflow:hidden;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 52% 2%,#fff0e4 0%,transparent 69%);
+  -webkit-mask-image:linear-gradient(#000 0%,#000 37%,#000c 56%,transparent 99%);
+  mask-image:linear-gradient(#000 0%,#000 37%,#000c 56%,transparent 99%)}
+.gradient-field i{position:absolute;display:block;height:clamp(19rem,55vw,48rem);width:clamp(22rem,64vw,60rem);border-radius:50%;transform-origin:center}
+.gradient-field .ambient-apricot{top:-15%;left:37%;background:radial-gradient(ellipse,#ffb181 0%,#ffc4a4 26%,#ffd8c3a8 45%,transparent 71%);opacity:.72}
+.gradient-field .ambient-peach{top:-24%;left:-20%;width:clamp(24rem,75vw,70rem);background:radial-gradient(ellipse,#ffe1a3 0%,#ffcead 28%,#ffe4ce91 49%,transparent 73%);opacity:.72}
+.gradient-field .ambient-rose{top:6%;left:62%;background:radial-gradient(ellipse,#ff997f 0%,#ffb1a7bc 32%,#ffcfb47f 49%,transparent 73%);opacity:.48}
+.mast,#main{position:relative;z-index:1}.skip{z-index:25}
+.header-actions{display:flex;align-items:center;gap:clamp(.35rem,2vw,1rem)}
+@media(prefers-reduced-motion:no-preference){
+  .gradient-field .ambient-apricot{animation:ambient-apricot-drift 19s cubic-bezier(.47,.12,.53,.91) infinite alternate both paused}
+  .gradient-field .ambient-peach{animation:ambient-peach-drift 23s cubic-bezier(.44,.1,.56,.93) infinite alternate both paused}
+  .gradient-field .ambient-rose{animation:ambient-rose-drift 17s cubic-bezier(.46,.1,.54,.9) infinite alternate both paused}
+  body[data-ambient="running"] .gradient-field i{animation-play-state:running}
+  @keyframes ambient-apricot-drift{0%{transform:translate3d(5%,-13%,0) scale(.94)}100%{transform:translate3d(-37%,25%,0) scale(1.15)}}
+  @keyframes ambient-peach-drift{0%{transform:translate3d(-12%,4%,0) scale(1.12)}100%{transform:translate3d(40%,-17%,0) scale(.94)}}
+  @keyframes ambient-rose-drift{0%{transform:translate3d(17%,14%,0) scale(.93)}100%{transform:translate3d(-22%,-15%,0) scale(1.18)}}
+}
+
+/* multitouch-full-page-ambient */
+.gradient-field{position:fixed;inset:0;width:auto;height:auto;overflow:hidden;-webkit-mask-image:none;mask-image:none;
+  background:radial-gradient(ellipse at 8% 56%,#ffe7d1 0%,transparent 62%),radial-gradient(ellipse at 91% 38%,#ffddcc 0%,transparent 62%),#fff7ef}
+.gradient-field i{height:clamp(24rem,65vh,58rem);width:clamp(30rem,74vw,70rem)}
+.gradient-field .ambient-apricot{top:-16%;left:26%;opacity:.79;background:radial-gradient(ellipse,#ffa06b 0%,#ffc19b 28%,#ffd5bcb8 47%,transparent 71%)}
+.gradient-field .ambient-peach{top:34%;left:-25%;width:clamp(32rem,83vw,80rem);opacity:.84;background:radial-gradient(ellipse,#ffd185 0%,#ffc598 28%,#ffe2cba9 48%,transparent 72%)}
+.gradient-field .ambient-rose{top:25%;left:49%;opacity:.62;background:radial-gradient(ellipse,#ff876a 0%,#ffa899d2 32%,#ffd5c183 51%,transparent 73%)}
+@media(prefers-reduced-motion:no-preference){
+  .gradient-field .ambient-apricot{animation-name:wide-apricot;animation-duration:9s}
+  .gradient-field .ambient-peach{animation-name:wide-peach;animation-duration:12s}
+  .gradient-field .ambient-rose{animation-name:wide-rose;animation-duration:10s}
+  @keyframes wide-apricot{0%{transform:translate3d(-16%,-12%,0) scale(.93)}100%{transform:translate3d(27%,56%,0) scale(1.1)}}
+  @keyframes wide-peach{0%{transform:translate3d(-12%,22%,0) scale(1.06)}100%{transform:translate3d(49%,-49%,0) scale(1.01)}}
+  @keyframes wide-rose{0%{transform:translate3d(31%,37%,0) scale(1.11)}100%{transform:translate3d(-48%,-35%,0) scale(.95)}}
+}
+</style></head><body>
+<div class="motion-progress" aria-hidden="true"></div>
+<div class="gradient-field" aria-hidden="true"><i class="ambient-apricot"></i><i class="ambient-peach"></i><i class="ambient-rose"></i></div>
+<a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="wordmark" href="/">MULTITOUCH</a><div class="header-actions"><a class="header-link" href="/services/">Services</a><a class="header-link" href="#request">Ask Elli</a></div></header>
+<main id="main" class="shell">
+<section class="hero" aria-labelledby="title"><div class="hero-copy"><p class="eyebrow">Multitouch · Shopify Fix Finder</p><h1 id="title">Find one thing<br class="hero-break"> to fix on your Shopify store.</h1><p>Pick a problem and get a practical check you can run today. No email needed.</p><a class="start" href="#choose">Find my next fix</a></div><div class="example" role="group" aria-label="Example Shopify fixes"><div class="demo-toolbar"><p class="eyebrow">Fix preview</p></div><div class="example-window"><div class="example-bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="demo-body" aria-live="off" aria-atomic="true"><p class="example-label">Symptom</p><p class="example-problem" id="demo-problem">Slow product pages</p><div class="example-next"><span aria-hidden="true">✓</span><p id="demo-tip">Check whether your main product image is slowing the page.</p></div><div class="example-trace" aria-hidden="true"><i></i><i></i><i></i></div></div></div><div class="demo-controls" hidden><div class="demo-picks" role="group" aria-label="Choose a demo example"><button class="demo-pick" type="button" aria-pressed="true">Speed</button><button class="demo-pick" type="button" aria-pressed="false">Cart</button><button class="demo-pick" type="button" aria-pressed="false">Theme</button></div><div class="demo-timer" aria-hidden="true" hidden><span></span></div></div></div></section>
+<section class="section" aria-labelledby="choose"><h2 id="choose" class="chat-jump" tabindex="-1">What isn’t working?</h2><p class="small">Choose the symptom closest to what you’re seeing.</p>
+<div class="grid"><div class="choices" id="choices" role="group" aria-label="Shopify symptoms"></div><div class="panel" id="result" aria-live="polite" aria-atomic="true"><p class="eyebrow">Your quick check</p><h3>Start with the symptom</h3><p>A practical next step will appear here.</p></div></div>
+<noscript><p>Turn on JavaScript for the guided checks, or <a href="mailto:elli@multitouch.studio">email Elli</a> with your public store URL and what is going wrong.</p></noscript></section>
+<section class="section formlayout" aria-labelledby="request"><div><p class="eyebrow">One issue at a time</p><h2 id="request" class="chat-jump" tabindex="-1">Want a second pair of eyes?</h2><p>Send one issue and a public store link. For requests I can assess from the storefront, I’ll share one practical recommendation. If it needs deeper investigation, I’ll tell you before any paid work.</p></div>
+<form id="lead" class="panel" method="post"><fieldset id="request-controls" class="controls" aria-label="Review request" disabled><label for="store">Public store or page link</label><input id="store" name="store" type="text" inputmode="url" autocomplete="url" required maxlength="300" placeholder="yourstore.com/products/example" aria-describedby="privacy">
+<label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160">
+<label for="issue">What’s going wrong?</label><textarea id="issue" name="issue" required maxlength="650" placeholder="What did you expect to happen, and what happened instead?"></textarea>
+<div class="actions"><button class="primary" type="submit">Open email draft</button><button class="secondary" type="button" id="copy">Copy request</button></div>
+<p id="status" aria-live="polite"></p><div id="copy-box" hidden><label for="copy-text">Request to copy</label><textarea id="copy-text" readonly></textarea></div>
+<p class="small" id="privacy">Nothing is submitted or stored here. Review and send the draft from your email app to <a href="mailto:elli@multitouch.studio">elli@multitouch.studio</a>. Please don’t include passwords or customer data.</p></fieldset><noscript><p>Use the email link above to request a review.</p></noscript></form></section>
+<footer class="proof"><span>Built by Elli Raynai · Multitouch Studio</span><a href="https://www.elliraynai.com/">See Elli’s work</a></footer></main>
+<script>
+"use strict";
+const checks = [
+{key:"speed",label:"Mobile pages feel slow",title:"Test the page that feels slow",test:"Paste that exact page URL into PageSpeed Insights and use the mobile report. Check which element it identifies as the Largest Contentful Paint element. On older or low-traffic pages, the report may only have a lab result.",next:"If the largest element is a hero image or video, start there rather than uninstalling apps at random. Save the report link for comparison."},
+{key:"cart",label:"Cart or add-to-cart behaves oddly",title:"Try the same product two ways",test:"Open the product in a private window on your phone. Choose a specific variant, add it to cart, then compare the cart drawer with the full cart page if your theme exposes both.",next:"Note the product URL, variant and exact step where they differ. You don’t need to place an order."},
+{key:"product",label:"Shoppers miss key product info",title:"Read your product page like a first-time buyer",test:"Open a top product on your phone. Before adding it to cart, try to find the price, variant choices, and one detail shoppers often ask about, such as sizing, delivery or returns.",next:"Move the most important missing answer closer to the buy button before changing the entire layout."},
+{key:"theme",label:"A theme section is hard to update",title:"Find where the change actually lives",test:"In your theme editor, preview the affected page and select the section. Look for a setting for the content you need to update, and note which template the page uses. Preview only; don’t publish a change.",next:"If the setting doesn’t exist, ask for a reusable section control rather than a one-off hardcoded edit."},
+{key:"access",label:"A control is difficult to use",title:"Try the storefront without a mouse",test:"On desktop, use Tab and Shift+Tab to move through the main navigation and product page. Check whether you can always tell where focus is and reach the variant picker and add-to-cart control.",next:"Record the first control you can’t reach, identify, or operate. This quick check isn’t a full accessibility audit."}
+];
+let chosen = null, reveal = null;
+const choices=document.querySelector("#choices"), result=document.querySelector("#result"), form=document.querySelector("#lead"), store=document.querySelector("#store"), email=document.querySelector("#email"), issue=document.querySelector("#issue"), status=document.querySelector("#status"), copyBox=document.querySelector("#copy-box"), copyText=document.querySelector("#copy-text");
+for (const check of checks) {
+  const button=document.createElement("button"); button.type="button"; button.className="choice";
+  button.textContent=check.label; button.setAttribute("aria-pressed","false");
+  button.addEventListener("click",()=>{
+    chosen=check;
+    for (const sibling of choices.children) sibling.setAttribute("aria-pressed",String(sibling===button));
+    result.querySelector("h3").textContent=check.title;
+    const detail=result.querySelector("p:nth-of-type(2)"); detail.textContent=check.test;
+    if(check.key==="speed"){detail.append(" "); const link=document.createElement("a"); link.href="https://pagespeed.web.dev/"; link.textContent="Open PageSpeed Insights"; detail.append(link);}
+    let next=result.querySelector(".next");
+    if(!next){next=document.createElement("p"); next.className="next"; result.append(next);}
+    const bold=document.createElement("strong"); bold.textContent="What to do next: ";
+    next.replaceChildren(bold,check.next);
+    if (typeof result.animate === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      reveal?.cancel();
+      reveal=result.animate([{opacity:.62,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'cubic-bezier(.21,.8,.29,1)'});
+    }
+  });
+  choices.append(button);
+}
+function publicStoreURL(raw){
+  const value=raw.trim(); if (!value || /\s/.test(value)) return null;
+  try{
+    const url=new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(value)?value:"https://"+value);
+    if(!["https:","http:"].includes(url.protocol)||url.username||url.password||!/^([a-z0-9-]+\.)+[a-z][a-z0-9-]*$/i.test(url.hostname)||/\.(local|test|invalid|localhost)$/i.test(url.hostname))return null;
+    url.hash=""; url.search=""; return url.href;
+  }catch{return null;}
+}
+function sourceTag(){
+  const params=new URLSearchParams(location.search);
+  const raw=(params.get("utm_source")||"").toLowerCase();
+  return /^[a-z0-9_-]{1,40}$/.test(raw)?raw:"direct";
+}
+function makeRequest(){
+  store.setCustomValidity(""); issue.setCustomValidity("");
+  const url=publicStoreURL(store.value);
+  if(!url)store.setCustomValidity("Enter a public storefront link, such as yourstore.com.");
+  if(!issue.value.trim())issue.setCustomValidity("Briefly describe the issue.");
+  if(!form.reportValidity())return null;
+  return ["Hi Elli,","", "Could you take a look at one issue on my Shopify store?", "", "Store or page: "+url,"Reply email: "+email.value.trim(),"Issue type: "+(chosen?chosen.label:"Not selected"),"",issue.value.trim(),"","Referral source: "+sourceTag()].join("\n");
+}
+function clearFieldError(e){e.currentTarget.setCustomValidity("");}
+store.addEventListener("input",clearFieldError);issue.addEventListener("input",clearFieldError);
+form.addEventListener("submit",e=>{
+  e.preventDefault();const body=makeRequest();if(!body)return;
+  status.textContent="Your request has not been sent. Review and send the draft from your email app, or use Copy request.";
+  location.href="mailto:elli@multitouch.studio?subject="+encodeURIComponent("Shopify Fix Finder request")+"&body="+encodeURIComponent(body);
+});
+document.querySelector("#copy").addEventListener("click",async()=>{
+  const body=makeRequest();if(!body)return;
+  try{await navigator.clipboard.writeText(body);copyBox.hidden=true;status.textContent="Copied. Paste the request into an email to elli@multitouch.studio.";}
+  catch{copyBox.hidden=false;copyText.value=body;copyText.focus();copyText.select();status.textContent="The request is ready below. Copy it into an email to elli@multitouch.studio.";}
+});
+
+document.querySelector("#request-controls").disabled=false;
+
+(() => {
+  const preference = matchMedia('(prefers-reduced-motion: no-preference)');
+  const meter = document.querySelector('.motion-progress');
+  const example = document.querySelector('.example');
+  let observer = null, frame = null;
+  function updateProgress() {
+    frame = null;
+    if (!preference.matches) return;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0;
+    meter.style.setProperty('--scroll-progress', progress);
+  }
+  function queueProgress() {
+    if (preference.matches && frame === null) frame = requestAnimationFrame(updateProgress);
+  }
+  function resetTilt() {
+    example.style.removeProperty('--tilt-x');
+    example.style.removeProperty('--tilt-y');
+  }
+  function applyPreference() {
+    observer?.disconnect();
+    observer = null;
+    resetTilt();
+    if (!preference.matches) {
+      if (frame !== null) cancelAnimationFrame(frame);
+      frame = null;
+      document.querySelectorAll('.motion-entered').forEach((section) => section.classList.remove('motion-entered'));
+      return;
+    }
+    queueProgress();
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) if (entry.isIntersecting) {
+          if (entry.boundingClientRect.top > window.innerHeight * .24 && !entry.target.matches(':focus-within')) {
+            entry.target.classList.add('motion-entered');
+          }
+          observer?.unobserve(entry.target);
+        }
+      }, {threshold:0,rootMargin:'0px 0px -12% 0px'});
+      document.querySelectorAll('main .section').forEach((section) => observer.observe(section));
+    }
+  }
+  example.addEventListener('pointermove', (event) => {
+    if (!preference.matches || event.pointerType !== 'mouse' || window.innerWidth < 721) return;
+    const rect = example.getBoundingClientRect();
+    const x = Math.max(-.5,Math.min(.5,(event.clientX-rect.left)/rect.width-.5));
+    const y = Math.max(-.5,Math.min(.5,(event.clientY-rect.top)/rect.height-.5));
+    example.style.setProperty('--tilt-x',(-y*7).toFixed(2)+'deg');
+    example.style.setProperty('--tilt-y',(x*8).toFixed(2)+'deg');
+  }, {passive:true});
+  example.addEventListener('pointerleave',resetTilt);
+  example.addEventListener('pointercancel',resetTilt);
+  addEventListener('scroll',queueProgress,{passive:true});
+  addEventListener('resize',queueProgress,{passive:true});
+  preference.addEventListener?.('change',applyPreference);
+  applyPreference();
+})();
+
+
+
+(() => {
+  const card = document.querySelector('.example');
+  const body = card.querySelector('.demo-body');
+  const title = card.querySelector('#demo-problem');
+  const tip = card.querySelector('#demo-tip');
+  const controls = card.querySelector('.demo-controls');
+  const timerBar = card.querySelector('.demo-timer span');
+  const timerTrack = timerBar.parentElement;
+  const buttons = Array.from(card.querySelectorAll('.demo-pick'));
+  const bars = Array.from(card.querySelectorAll('.example-trace i'));
+  const preference = matchMedia('(prefers-reduced-motion: no-preference)');
+  const scenes = [
+    {title:'Slow product pages', tip:'Check whether your main product image is slowing the page.', bars:[84,50,67]},
+    {title:'Cart and drawer disagree', tip:'Try the same product variant in the cart drawer and on the full cart page.', bars:[52,86,61]},
+    {title:'A theme section is hard to edit', tip:'Check whether the theme editor exposes a setting before editing the code.', bars:[67,43,82]}
+  ];
+  const interval = 5400;
+  let current = 0, autoplay = preference.matches, onscreen = !('IntersectionObserver' in window), hovering = false;
+  let time = null, timerMotion = null, contentMotion = null, barMotions = [];
+  function show(index, announce) {
+    current = index;
+    const item = scenes[index];
+    body.setAttribute('aria-live', announce?'polite':'off');
+    title.textContent = item.title;
+    tip.textContent = item.tip;
+    buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i===index)));
+    bars.forEach((bar,i) => bar.style.setProperty('--fill', item.bars[i]+'%'));
+    contentMotion?.cancel();
+    barMotions.forEach(a => a.cancel());
+    if (preference.matches && typeof body.animate === 'function') {
+      contentMotion = body.animate([{opacity:.32,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.18,.72,.27,1)'});
+      barMotions = bars.map((bar,i) => bar.animate([{transform:'scaleX(.18)'},{transform:'scaleX(1)'}],{duration:420,delay:i*60,fill:'backwards',easing:'cubic-bezier(.18,.75,.25,1)'}));
+    }
+  }
+  function stopTimer() {
+    clearTimeout(time);
+    time = null;
+    timerMotion?.cancel();
+    timerMotion = null;
+  }
+  function updateTimer() {
+    stopTimer();
+    const running = autoplay && preference.matches && onscreen && !hovering && !document.hidden;
+    timerTrack.hidden = !running;
+    if (!running) return;
+    if (typeof timerBar.animate === 'function') {
+      timerMotion = timerBar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:interval,fill:'forwards'});
+    }
+    time = setTimeout(() => {
+      show((current+1)%scenes.length,false);
+      updateTimer();
+    },interval);
+  }
+  buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+    autoplay = false;
+    show(index,true);
+    updateTimer();
+  }));
+  card.addEventListener('focusin',e=>{
+    if (!card.contains(e.relatedTarget)) {
+      autoplay = false;
+      updateTimer();
+    }
+  });
+  card.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='mouse'){hovering=true;updateTimer();}
+  },{passive:true});
+  card.addEventListener('pointerleave',()=>{
+    hovering=false;updateTimer();
+  },{passive:true});
+  document.addEventListener('visibilitychange',updateTimer);
+  preference.addEventListener?.('change',()=>{
+    autoplay=false;
+    contentMotion?.cancel();
+    barMotions.forEach(a=>a.cancel());
+    updateTimer();
+  });
+  if('IntersectionObserver' in window){
+    const observer = new IntersectionObserver(entries=>{
+      onscreen=entries.some(x=>x.isIntersecting && x.intersectionRatio>=.25);
+      updateTimer();
+    },{threshold:[0,.25]});
+    observer.observe(card);
+  }
+  controls.hidden=false;
+  updateTimer();
+})();
+
+(() => {
+  const update = () => {
+    document.body.dataset.ambient = document.hidden ? 'paused' : 'running';
+  };
+  document.addEventListener('visibilitychange', update);
+  update();
+})();
+</script></body></html>
