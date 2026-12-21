@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://multitouch.studio/</loc>
-  </url>
+  <url><loc>https://multitouch.studio/</loc></url>
+  <url><loc>https://multitouch.studio/services/</loc></url>
+  <url><loc>https://multitouch.studio/services/shopify-speed-optimization/</loc></url>
+  <url><loc>https://multitouch.studio/services/shopify-theme-customization/</loc></url>
+  <url><loc>https://multitouch.studio/services/shopify-troubleshooting/</loc></url>
+  <url><loc>https://multitouch.studio/services/shopify-accessibility-audit/</loc></url>
+  <url><loc>https://multitouch.studio/about/</loc></url>
+  <url><loc>https://multitouch.studio/contact/</loc></url>
+  <url><loc>https://multitouch.studio/blog/</loc></url>
+  <url><loc>https://multitouch.studio/blog/shopify-store-issue-checklist/</loc></url>
+  <url><loc>https://multitouch.studio/shopify-fix/</loc></url>
 </urlset>
