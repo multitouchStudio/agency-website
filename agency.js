@@ -1,10 +1,9 @@
 (() => {
- const body=document.body, button=document.querySelector('.motion-control'), preference=matchMedia('(prefers-reduced-motion: no-preference)');
- let paused=false;
- try { paused=sessionStorage.getItem('multitouch-ambient-paused')==='1'; } catch {}
- const update=()=>{body.dataset.ambient=(!paused && !document.hidden && preference.matches)?'running':'paused';button.hidden=!preference.matches;button.textContent=paused?'Resume background motion':'Pause background motion';};
- button.addEventListener('click',()=>{paused=!paused;try{sessionStorage.setItem('multitouch-ambient-paused',paused?'1':'0')}catch{}update()});
- document.addEventListener('visibilitychange',update);preference.addEventListener?.('change',update);update();
+ const preference = matchMedia('(prefers-reduced-motion: no-preference)');
+ const update = () => { document.body.dataset.ambient = (!document.hidden && preference.matches) ? 'running' : 'paused'; };
+ document.addEventListener('visibilitychange', update);
+ preference.addEventListener?.('change', update);
+ update();
 })();
 if(document.querySelector('.demo-picks')){
 (() => {
