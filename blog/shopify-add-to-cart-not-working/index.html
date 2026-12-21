@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify Add to Cart Not Working? Troubleshooting Guide</title><meta name="description" content="Diagnose Shopify add-to-cart problems safely, from unavailable variants to theme and app conflicts. Follow a practical troubleshooting checklist."><link rel="canonical" href="https://multitouch.studio/blog/shopify-add-to-cart-not-working/"><link rel="icon" href="/images/multitouch.ico"><meta property="og:title" content="Shopify Add to Cart Not Working? Troubleshooting Guide"><meta property="og:description" content="Diagnose Shopify add-to-cart problems safely, from unavailable variants to theme and app conflicts. Follow a practical troubleshooting checklist."><meta property="og:url" content="https://multitouch.studio/blog/shopify-add-to-cart-not-working/"><meta property="og:type" content="article"><link rel="stylesheet" href="/agency.css"></head>
+<body><div class="gradient-field" aria-hidden="true"><i class="ambient-apricot"></i><i class="ambient-peach"></i><i class="ambient-rose"></i></div><a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="wordmark" href="/" aria-label="Multitouch home">MULTITOUCH</a><nav aria-label="Primary navigation"><a href="/services/">Services</a><a href="/shopify-fix/">Fix Finder</a><a href="/blog/" aria-current="page">Insights</a><a href="/about/">About</a></nav><a class="header-link" href="/contact/">Ask Elli <span aria-hidden="true">↗</span></a></header><main id="main" class="shell"><!-- multitouch-publisher: recMiOgbj9XsdiLQw 4a6d6256f3f4e1ea4510f1aa1033d0fddd1661f0b6e68b9de650be350cf8a9ad --><article class="article"><section class="hero"><a class="back" href="/blog/">← Insights</a><p class="eyebrow">Shopify troubleshooting</p><h1>Shopify add to cart not working? A troubleshooting guide</h1><p class="lead">Diagnose Shopify add-to-cart problems safely, from unavailable variants to theme and app conflicts. Follow a practical troubleshooting checklist.</p><p class="small">Multitouch Studio · Practical guide</p></section><div class="article-body"><p>When an add-to-cart button stops working, the cause is not always obvious. The button may be disabled, show an error, or appear to work without updating the cart. A product setting, theme customization, app, or browser issue could be involved.</p>
+<p>Use this guide to narrow down the problem before changing your live store. Start with one affected product and note exactly what happens when you try to add it to the cart.</p>
+<div><h2>1. Identify the symptom</h2><a href="#1-identify-the-symptom"><span></span></a></div>
+<p>Open the product page as a customer would and try to add the item. Record the product URL, the options you selected, and what you expected to happen.</p>
+<p>Look for these common symptoms:</p>
+<ul>
+<li>
+<strong>The button is disabled:</strong> The selected variant may be unavailable, or the page may require an option selection.</li>
+<li>
+<strong>An error appears:</strong> Copy the exact message. It may point to an availability or cart request problem.</li>
+<li>
+<strong>The button responds but the cart looks unchanged:</strong> The item may not have been added, or the cart display may not have refreshed. Open the cart page to check.</li>
+<li>
+<strong>Nothing happens:</strong> A script error, customization, or app conflict may be interrupting the action.</li>
+</ul>
+<p>Try another product and, if applicable, another variant. If the issue affects only one selection, focus on that product’s settings first. If it affects many products, investigate what they have in common, such as their product template or recent theme changes.</p>
+<div><h2>2. Check variants, inventory, and availability</h2><a href="#2-check-variants-inventory-and-availability"><span></span></a></div>
+<p>In your Shopify admin, review the affected product and the exact variant you tested. Check that:</p>
+<ol>
+<li>The product is active and available to the relevant sales channel.</li>
+<li>The intended variant exists and the correct options are selected on the product page.</li>
+<li>Inventory and selling settings allow the variant to be purchased.</li>
+<li>The product page is using the intended template.</li>
+</ol>
+<p>If your store uses market-specific settings, check whether the product and selected variant are available in the market you are testing. Availability can differ by location or storefront context. Shopify explains <a href="https://help.shopify.com/en/manual/products/product-status">product availability</a>, <a href="https://help.shopify.com/en/manual/products/variants/publish-variants">variant publishing</a> and <a href="https://help.shopify.com/en/manual/inventory-and-locations/setup/selling-when-out-of-stock">selling out of stock</a> in its Help Center.</p>
+<p>Repeat the test after reviewing the settings. Don’t change inventory or availability simply to make the error disappear; confirm that any change reflects how you intend to sell the item.</p>
+<div><h2>3. Isolate theme and app conflicts safely</h2><a href="#3-isolate-theme-and-app-conflicts-safely"><span></span></a></div>
+<p>Recent changes can offer clues. Note whether the problem began after a theme update, customization, app installation, or change to an app’s settings. Timing alone does not prove the cause, but it gives you a starting point.</p>
+<p><a href="https://help.shopify.com/en/manual/online-store/themes/managing-themes/duplicating-themes">Duplicate your theme</a> before testing code or theme-setting changes. Preview the duplicate and reproduce the issue there. Then make one change at a time, retesting the same product and variant after each change. Keep a note of what you changed and the result.</p>
+<p>For example, if a recently added customization affects the product form, a developer can compare it with the previous version on the duplicate theme. If an app adds product-page or cart functionality, check whether its theme-specific integration can be disabled in the duplicate preview for a controlled test.</p>
+<p>Be careful: some app settings apply beyond a single theme. Don’t uninstall an app or change a store-wide setting on a live store just to test a theory. Confirm the scope of a change first, or ask a developer for help. A duplicate theme helps protect your live theme, but it does not duplicate every store setting or app integration.</p>
+<div><h2>4. Check the browser console and network requests</h2><a href="#4-check-the-browser-console-and-network-requests"><span></span></a></div>
+<p>Browser developer tools can provide clues, even if you don’t write code. Open the affected product page, open your browser’s developer tools, and look at the <strong>Console</strong> tab. Clear the visible messages if you can, then reproduce the issue. Note any new error message and the action that triggered it.</p>
+<p>Next, open the <strong>Network</strong> tab and repeat the add-to-cart attempt. Look for a request triggered by the click and check whether it reports an error. If there is an error response, note its status and any plain-language message that describes the problem.</p>
+<p>For an Online Store theme using Shopify’s Ajax Cart API, look for a request ending in <code>/cart/add.js</code> (the URL can include a locale prefix). A 422 response can indicate an inventory-related problem, such as an item that is sold out or a quantity that exceeds available stock. Read the specific error message rather than assuming the cause from the status code alone. See Shopify’s <a href="https://shopify.dev/docs/api/ajax/reference/cart">Cart API reference</a>. If the cart page shows the item but the drawer stays stale, investigate the drawer’s refresh logic instead of repeatedly adding the product.</p>
+<p>A console error or failed request is a clue, not automatic proof that a particular app or theme file caused the issue. Also, a problem with the cart display can look like a failed add even when the item was added successfully, so check the cart itself.</p>
+<p>Developer tools can expose sensitive information. Don’t share full request or response contents, cookies, tokens, customer details, or screenshots containing private data. If you’re unsure what is safe to share, provide the error summary and ask a developer what else they need.</p>
+<div><h2>5. Prepare a reproducible report</h2><a href="#5-prepare-a-reproducible-report"><span></span></a></div>
+<p>If the issue remains, a short report can make the next investigation more efficient. Include:</p>
+<ul>
+<li>A public link to an affected product and the variant options to select.</li>
+<li>The expected result and what actually happened, including any exact error message.</li>
+<li>Whether the item appears on the cart page after the attempt.</li>
+<li>Whether other products or variants are affected.</li>
+<li>Your browser and device, plus whether you reproduced the issue elsewhere.</li>
+<li>Recent relevant changes and the results of any duplicate-theme tests.</li>
+<li>A sanitized console error or network status, if available.</li>
+</ul>
+<p>Avoid sending passwords, customer data, or sensitive developer-tool output. If the problem can be assessed publicly, Elli may be able to offer a second opinion; deeper investigation may require paid work.</p>
+<div><h2>Start with a guided self-check</h2><a href="#start-with-a-guided-self-check"><span></span></a></div>
+<p>Not sure which symptom to investigate first? Use the <a href="/shopify-fix/">Shopify Fix Finder</a> for a guided self-check—no email needed. You can also <a href="/contact/">contact Elli</a> with a public store link and one issue.</p>
+<h2>Related help</h2><p>Explore <a href="/services/shopify-troubleshooting/">Shopify troubleshooting</a> or try the <a href="/shopify-fix/">Shopify Fix Finder</a>.</p></div></article><section class="section callout" id="request"><div><p class="eyebrow">One issue at a time</p><h2>Let’s look at your store.</h2><p>Share a public storefront link and what you want to improve. I’ll help identify a practical next step and clarify scope before paid work.</p></div><div class="actions"><a class="start" href="/contact/">Ask Elli <span aria-hidden="true">↗</span></a><a class="secondary" href="/shopify-fix/">Try the Fix Finder</a></div></section></main><footer class="shell footer"><div><a class="wordmark" href="/">MULTITOUCH</a><p class="small">Independent Shopify development studio.</p></div><div class="footer-links"><a href="/contact/">Contact</a><a href="/shopify-fix/">Fix Finder</a><a href="https://www.elliraynai.com/">See Elli’s work</a></div><p class="small copyright">Built by Elli Raynai · Multitouch Studio</p></footer><script src="/agency.js" defer></script></body></html>
