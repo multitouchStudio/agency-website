@@ -1,0 +1,13 @@
+name = "multitouch-health-reports"
+main = "worker.mjs"
+compatibility_date = "2026-12-22"
+# Preserve dashboard-managed plaintext variables during Wrangler deployments.
+keep_vars = true
+[vars]
+EMAIL_FROM = "Multitouch <reports@reports.multitouch.studio>"
+[[d1_databases]]
+binding = "LIMITS"
+database_name = "multitouch-health-report-limits"
+database_id = "33e085a6-ebfa-443e-b962-8badf175755e"
+[triggers]
+crons = ["0 4 * * *"]

@@ -20,8 +20,21 @@
 <section id="health-results" class="section health-results" aria-labelledby="health-result-heading" hidden><div class="health-result-head"><div><p class="eyebrow">Store health report</p><h2 id="health-result-heading" tabindex="-1">Your results</h2><p id="health-tested" class="health-tested"></p></div><p id="health-test-meta" class="small"></p></div><p id="health-warning" class="health-notice" hidden></p>
 <div id="health-scores" class="health-score-grid" aria-label="Lighthouse category scores"></div>
 <div class="health-detail"><div><h3>Performance measurements</h3><p class="small">Simulated lab conditions, not actual shopper data.</p><dl id="health-metrics" class="health-metrics"></dl></div><div><h3>Where to start</h3><p class="small">Prioritized checks from this report, not a diagnosis of the full store.</p><ol id="health-recommendations" class="health-recommendations"></ol></div></div>
+<div id="health-email-callout" class="health-report-actions" hidden><div><h3>Keep your results</h3><p>Get your scores, performance measurements and recommended next steps in your inbox.</p></div><div class="actions"><button type="button" id="health-email-open" class="start">Email my report <span aria-hidden="true">↗</span></button></div></div>
 <div class="health-report-actions"><div><h3>Want a developer's perspective?</h3><p>Send Elli the report for a discussion about what to investigate and fix. You decide whether to send the email.</p></div><div class="actions"><a id="health-mail" class="start" href="mailto:elli@multitouch.studio">Discuss my report <span aria-hidden="true">↗</span></a><button id="health-copy-report" type="button" class="secondary">Copy report</button></div><p id="health-report-status" role="status" aria-live="polite"></p><div id="health-copy-box" hidden><label for="health-copy-text">Report text to copy</label><textarea id="health-copy-text" readonly rows="8"></textarea></div></div>
 </section>
+<dialog id="health-email-dialog" class="health-email-dialog" aria-labelledby="health-email-heading">
+<button class="health-modal-close" type="button" id="health-email-close" aria-label="Close email report">×</button>
+<p class="eyebrow">Your store health check</p><h2 id="health-email-heading">Get your report by email.</h2>
+<p>We'll send the results from this check, including practical recommendations.</p>
+<form id="health-email-form">
+<label for="health-email-address">Your email address</label><input id="health-email-address" type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@yourstore.com" required>
+<p class="health-help">By requesting the report, you confirm this is your email address. We’ll save it, the public store URL and your audit results in our marketing database to fulfill your request and evaluate interest in our services. See our <a href="/privacy/">Privacy Policy</a>.</p>
+<label class="health-opt-in"><input id="health-email-consent" type="checkbox"> I’d also like occasional Shopify tips and offers from Multitouch by email. (Optional)</label>
+<div id="health-turnstile"></div>
+<button type="submit" id="health-email-send" class="start" disabled>Send my report <span aria-hidden="true">↗</span></button>
+<p id="health-email-status" role="status" aria-live="polite"></p>
+</form></dialog>
 <section class="section split"><div><h2>Already know what's wrong?</h2><p>Use Fix Finder to work through a specific cart, theme, speed or accessibility symptom.</p></div><div class="actions"><a class="secondary" href="/shopify-fix/">Open Fix Finder <span aria-hidden="true">↗</span></a></div></section></main>
 <footer class="shell footer"><div><a class="wordmark" href="/">MULTITOUCH</a><p class="small">Independent Shopify development studio.</p></div><div class="footer-links"><a href="/contact/">Contact</a><a href="/shopify-fix/">Fix Finder</a><a href="/shopify-health-check/">Health Check</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div><p class="small copyright">Built by Elli Raynai · Multitouch</p></footer>
-<script src="/attribution.js" defer></script><script src="/agency.js" defer></script><script src="/analytics.js" defer></script><script src="/health-check.js" defer></script></body></html>
+<script src="/attribution.js" defer></script><script src="/agency.js" defer></script><script src="/analytics.js" defer></script><script src="/health-report-config.js" defer></script><script src="/health-check.js" defer></script></body></html>
