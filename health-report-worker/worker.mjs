@@ -82,12 +82,56 @@ async function airtable(env,method,fields,id){
   const url="https://api.airtable.com/v0/"+BASE+"/"+TABLE+(id?"/"+id:"");
   return fetchWithTimeout(url,{method,headers:{Authorization:"Bearer "+env.AIRTABLE_TOKEN,"Content-Type":"application/json"},body:JSON.stringify({fields})});
 }
+
+// Audits use their own quota table, independent of report-email reservations.
+// No audit URL or raw IP is stored in D1. Google's successful JSON is streamed
+// to the original caller; the browser extracts only its supported audit data.
+export function validateAudit(p){
+  if(!p||typeof p.token!=="string"||!p.token||p.token.length>2048||!["mobile","desktop"].includes(p.device))return null;
+  const target=normalizeStore(p.target);return target?{target,device:p.device,token:p.token}:null;
+}
+function googleAuditURL(target,device,key){
+  const url=new URL("https://www.googleapis.com/pagespeedonline/v5/runPagespeed");
+  url.searchParams.set("url",target);url.searchParams.set("strategy",device);url.searchParams.set("locale","en");
+  for(const [category] of CATEGORIES)url.searchParams.append("category",category);
+  url.searchParams.set("key",key);return url;
+}
+async function audit(req,env,origin){
+  if(!env.PAGESPEED_API_KEY||!env.TURNSTILE_SECRET||!env.LIMITS)return respond(origin,503,{ok:false,code:"audit_unconfigured"});
+  let r;try{r=validateAudit(await readLimited(req));}catch{}
+  if(!r)return respond(origin,400,{ok:false,code:"invalid_request"});
+  try{
+    const ip=req.headers.get("CF-Connecting-IP");
+    if(!ip)return respond(origin,403,{ok:false,code:"verification_required"});
+    const verify=await fetchWithTimeout("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({secret:env.TURNSTILE_SECRET,response:r.token,remoteip:ip})});
+    if(!verify.ok)return respond(origin,503,{ok:false,code:"verification_unavailable"});
+    const v=await verify.json();
+    if(!v.success||!HOSTS.has(v.hostname)||v.action!=="health_check")return respond(origin,400,{ok:false,code:"verification_required"});
+    const day=new Date().toISOString().slice(0,10),month=day.slice(0,7);
+    const visitor=await hashEmail("audit-ip:"+day+":"+ip,env.TURNSTILE_SECRET),id=await hashEmail("audit-token:"+r.token,env.TURNSTILE_SECRET);
+    // The single atomic INSERT counts all attempts, including provider errors;
+    // identical tokens cannot reserve twice even if Siteverify accepts a replay.
+    const lim=await env.LIMITS.prepare("INSERT OR IGNORE INTO audit_reservations (id,day,month,visitor) SELECT ?,?,?,? WHERE (SELECT COUNT(*) FROM audit_reservations WHERE day=?) < 40 AND (SELECT COUNT(*) FROM audit_reservations WHERE month=?) < 300 AND (SELECT COUNT(*) FROM audit_reservations WHERE day=? AND visitor=?) < 5").bind(id,day,month,visitor,day,month,day,visitor).run();
+    if(lim.meta.changes!==1)return respond(origin,429,{ok:false,code:"audit_limit"});
+    let upstream;
+    try{upstream=await fetch(googleAuditURL(r.target,r.device,env.PAGESPEED_API_KEY),{headers:{Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(115000)});}
+    catch{return respond(origin,504,{ok:false,code:"audit_timeout"});}
+    // Do not expose upstream errors, auth headers, URLs containing keys or raw logs.
+    if(!upstream.ok){await upstream.body?.cancel().catch(()=>{});return respond(origin,upstream.status===429?429:502,{ok:false,code:upstream.status===429?"provider_limit":upstream.status===403||upstream.status===401?"provider_access":"provider_error"});}
+    if(!upstream.headers.get("Content-Type")?.includes("application/json")){await upstream.body?.cancel().catch(()=>{});return respond(origin,502,{ok:false,code:"provider_error"});}
+    // Streaming avoids parsing large Lighthouse responses in the Free Worker CPU budget.
+    return new Response(upstream.body,{status:200,headers:{"Content-Type":"application/json","Cache-Control":"no-store","Access-Control-Allow-Origin":origin,"Vary":"Origin","X-Content-Type-Options":"nosniff"}});
+  }catch{return respond(origin,503,{ok:false,code:"audit_unavailable"});}
+}
+
 export default {async fetch(req,env){
   const origin=req.headers.get("Origin");
   if(!ORIGINS.has(origin))return new Response("Forbidden",{status:403});
-  if(new URL(req.url).pathname!=="/report")return respond(origin,404,{ok:false});
+  const route=new URL(req.url).pathname;
+  if(!["/report","/audit"].includes(route))return respond(origin,404,{ok:false});
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Access-Control-Max-Age":"600","Vary":"Origin"}});
   if(req.method!=="POST"||!req.headers.get("Content-Type")?.startsWith("application/json"))return respond(origin,405,{ok:false});
+  if(route==="/audit")return audit(req,env,origin);
   if(!env.AIRTABLE_TOKEN||!env.RESEND_API_KEY||!env.TURNSTILE_SECRET||!env.EMAIL_FROM||!env.LIMITS)return respond(origin,503,{ok:false});
   let r;try{r=validate(await readLimited(req));}catch{}
   if(!r)return respond(origin,400,{ok:false});
@@ -117,5 +161,5 @@ export default {async fetch(req,env){
     return status==="Accepted by provider"?respond(origin,200,{ok:true}):respond(origin,502,{ok:false,code:"saved_not_sent"});
   }catch{return respond(origin,503,{ok:false});}
 },
-async scheduled(event,env){await env.LIMITS.prepare("DELETE FROM reservations WHERE day < date('now','-40 days')").run();}
+async scheduled(event,env){await env.LIMITS.prepare("DELETE FROM reservations WHERE day < date('now','-40 days')").run();await env.LIMITS.prepare("DELETE FROM audit_reservations WHERE day < date('now','-40 days')").run();}
 };
