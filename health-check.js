@@ -139,7 +139,7 @@ function render(r){
   const list=$("health-recommendations");list.replaceChildren();
   if(!r.findings.length)list.append(create("li","","No supported priority checks were identified. Review the complete Lighthouse report and test key store journeys manually."));
   for(const f of r.findings){const li=create("li");li.append(create("strong","",f.title),create("p","",f.advice));list.append(li);}
-  const body=reportText(r,window.multitouchAttribution?.lines()||["Landing page: https://multitouch.studio/shopify-health-check/"]);
+  const body=reportText(r,window.multitouchAttribution?.lines()||["Landing page: https://multitouch.studio"+(location.pathname==="/"?"/":"/shopify-health-check/")]);
   $("health-mail").href="mailto:elli@multitouch.studio?subject="+encodeURIComponent("Shopify Store Health Check inquiry")+"&body="+encodeURIComponent("Hi Elli,\n\nI'd like to discuss the following report and what to prioritize.\n\n"+body);
   $("health-copy-box").hidden=true;$("health-report-status").textContent="";
   $("health-result-heading").focus({preventScroll:false});

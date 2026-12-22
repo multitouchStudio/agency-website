@@ -8,3 +8,20 @@
 .health-report-actions #health-report-status{grid-column:1/-1;margin:0;font-size:.9rem;color:#493127}.health-report-actions #health-report-status:empty{display:none}
 
 .health-email-dialog{position:fixed;inset:0;width:min(94vw,520px);max-height:90dvh;overflow:auto;margin:auto;padding:clamp(1.5rem,5vw,2.5rem);border:1px solid #b98f7d;border-radius:20px;color:#2a1c19;background:#fff8f1;box-shadow:0 24px 80px #4b211b44}.health-email-dialog::backdrop{background:#321b17a0;backdrop-filter:blur(5px)}.health-modal-close{position:absolute;top:.8rem;right:.8rem;display:grid;place-items:center;width:44px;height:44px;background:transparent;border:1px solid #b98f7d;border-radius:50%;font:inherit;font-size:1.6rem;color:#493127;cursor:pointer}.health-email-dialog h2{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1;max-width:12ch;margin:.5rem 0 .8rem}.health-email-dialog form{margin-top:1.3rem}.health-email-dialog label{display:block;font-weight:700;margin-bottom:.4rem}.health-email-dialog input[type=email]{width:100%;min-height:52px;padding:.7rem .85rem;font:inherit;color:#2a1c19;background:#fffaf7;border:1px solid #926b58;border-radius:10px}.health-email-dialog .health-opt-in{display:flex;gap:.6rem;align-items:start;font-weight:500;font-size:.92rem;line-height:1.5;margin:1rem 0}.health-opt-in input{accent-color:#a4341c;width:18px;height:18px;margin:.2rem 0 0;flex-shrink:0}.health-email-dialog #health-email-send{margin-top:1rem;width:100%}.health-email-dialog #health-email-send:disabled{opacity:.55;cursor:not-allowed}.health-email-dialog #health-email-status{margin-top:.8rem;font-size:.9rem;line-height:1.45}.health-email-dialog #health-email-status:empty{display:none}.health-email-dialog a{text-decoration:underline}#health-turnstile{min-height:65px;max-width:100%;overflow:hidden}
+
+/* Embedded homepage diagnostic replaces the illustrative demo in the hero. */
+.health-home .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(2rem,4vw,4rem);min-height:550px;align-items:center}
+.health-home .hero-grid h1{font-size:clamp(3.35rem,6.5vw,6.15rem)}
+.home-health-panel{min-width:0;scroll-margin-top:1.25rem;border:1px solid #ad806e90;border-radius:22px;padding:clamp(1.4rem,3vw,2.25rem);background:linear-gradient(145deg,#fffaf5f5,#fff0e8ed);box-shadow:0 16px 35px #77351d24}
+.home-health-panel h2{font-size:clamp(1.9rem,3.1vw,2.75rem);margin:.45rem 0 .55rem;max-width:17ch}
+.home-health-intro{color:var(--muted);line-height:1.45}
+.home-health-panel .health-form{margin-top:1.15rem;max-width:none}
+.home-health-panel .health-help{font-size:.82rem;margin:.5rem 0 .95rem}
+.home-health-panel .health-actions{margin-top:1rem}
+.home-health-panel #health-run{flex:1}
+.home-health-panel #health-status:empty{display:none}
+.home-health-panel .home-health-note{border-top:1px solid var(--line);padding-top:.75rem;margin-top:1.15rem;font-size:.8rem;line-height:1.45}
+.home-health-panel .home-health-note a{font-weight:650;white-space:nowrap}
+.health-home .health-results{scroll-margin-top:1rem}
+@media(max-width:900px){.health-home .hero-grid{grid-template-columns:1fr;gap:1.8rem;min-height:auto}.home-health-panel{width:100%;max-width:43rem}.health-home .hero-grid h1{font-size:clamp(3.3rem,8vw,5.4rem)}}
+@media(max-width:560px){.health-home .hero-grid h1{font-size:clamp(2.85rem,11vw,4rem)}.health-home .hero-grid .hero-copy .actions{flex-direction:row;align-items:center;gap:.6rem;margin-top:1.1rem}.health-home .hero-grid .hero-copy .actions a{width:auto;min-height:44px;padding:.55rem .9rem;font-size:.85rem}.home-health-panel{padding:1.25rem}.home-health-panel h2{font-size:1.95rem}}

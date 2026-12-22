@@ -26,7 +26,7 @@
       if (k==="mt_landing" && ROUTE.test(v) && v.length<=160) continue;
       return null;
     }
-    if (u.hash && !/^#(?:main|choose|request|services|title)$/.test(u.hash)) return null;
+    if (u.hash && !/^#(?:main|choose|request|services|title|health-check)$/.test(u.hash)) return null;
     return result.href;
   }
   function safeReferrer(raw) {
@@ -50,6 +50,7 @@
       if (u.pathname==="/contact/" && here.pathname!=="/contact/") return "contact_cta_click";
       if (u.pathname==="/shopify-fix/" && here.pathname!=="/shopify-fix/") return "fix_finder_open";
       if (u.pathname==="/shopify-health-check/" && here.pathname!=="/shopify-health-check/") return "health_check_open";
+      if (u.pathname==="/" && u.hash==="#health-check") return "health_check_open";
     } catch {}
     return null;
   }
