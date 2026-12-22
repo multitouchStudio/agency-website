@@ -4,11 +4,11 @@ The public GitHub Pages site cannot keep secrets. This separate Cloudflare Worke
 
 ## Setup (do not merge the website feature until tested)
 1. In Cloudflare, create a Turnstile widget with allowed hostnames `multitouch.studio` and `www.multitouch.studio`. Use a managed widget. Copy its public site key; store the private secret only as a Worker secret.
-2. In Resend, verify a sender domain (prefer a dedicated subdomain such as reports.multitouch.studio). Add the exact DNS records Resend supplies in Namecheap only if Namecheap hosts your active DNS. Do not modify existing mail MX records. Generate a sending-only key scoped to that sender domain if available. Set EMAIL_FROM in wrangler.toml to your verified sender.
+2. In Resend, verify a sender domain (prefer a dedicated subdomain such as reports.multitouch.studio). Add the exact DNS records Resend supplies in Namecheap only if Namecheap hosts your active DNS. Do not modify existing mail MX records. Generate a sending-only key scoped to that sender domain if available. The approved sender is already set in wrangler.toml: Multitouch <reports@reports.multitouch.studio>. If deploying via the Cloudflare dashboard, set the same EMAIL_FROM plaintext variable there.
 3. Create an Airtable personal access token with only `data.records:write` for the Multitouch — Marketing Engine base (`appAGPZeb0bj9KuUp`). The existing Health Check Requests table is `tblxjblzAJHfgl8vB`. Do not use a broadly scoped admin credential.
 4. In this directory with Wrangler installed and authenticated:
    - `npx wrangler d1 create multitouch-health-report-limits`
-   - Replace database_id in wrangler.toml with the returned database ID.
+   - If the existing database was created in the dashboard, do NOT create another database. Instead copy its database ID into wrangler.toml (replacing the placeholder), and use the existing database. Never deploy with the placeholder.
    - `npx wrangler d1 execute multitouch-health-report-limits --remote --file=schema.sql`
    - `npx wrangler secret put AIRTABLE_TOKEN`
    - `npx wrangler secret put RESEND_API_KEY`
@@ -24,3 +24,5 @@ The public GitHub Pages site cannot keep secrets. This separate Cloudflare Worke
 - Airtable record is created first. If Resend fails, the record is retained with the status. If a status update fails, it may still say Pending; check provider logs using the timestamp before any manual resend. Accepted by provider is not proof of delivery. Never automatically resend after an uncertain outcome.
 - Requests are not confirmed leads. Review them before adding to the Leads table, and don't send marketing email on an unverified consent checkbox. There's no automated follow-up.
 - In the unlikely event of API abuse, clear public configuration and disable/revoke the Worker email key. Use provider monitoring.
+
+Dashboard deployment: after pasting updated worker.mjs, retain the LIMITS binding and the three encrypted secrets. Add the daily cron trigger `0 4 * * *` under Triggers to remove expired pseudonymous counters. Do not paste secrets in the repository. The dashboard's sync notice is informational; Wrangler configuration must match the real D1 database ID before any CLI deployment. Keep dashboard-managed plaintext variables with keep_vars = true.

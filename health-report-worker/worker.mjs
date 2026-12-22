@@ -66,7 +66,7 @@ export function validate(p){
 }
 export function reportText(r,defang=false){
   const display=u=>defang?u.replace("https://","").replaceAll(".","[.]"):u;
-  return ["Multitouch Studio | Store Health Check","Tested page: "+display(r.final),...(r.final!==r.target?["Requested page: "+display(r.target)]:[]),"Device: "+r.device+" — single Lighthouse lab run",...FIELDS.map((f,i)=>f+": "+(r.scores[i]===null?"Not available":r.scores[i]+"/100")), "", "Lab measurements:",...r.metrics.map(m=>m.label+": "+(m.value??"Not available")),"","Suggested checks:",...(r.findings.length?r.findings.map(f=>f.title+": "+f.advice):["No supported priority checks were identified. Review the complete Lighthouse report and test key store journeys manually."]),...(r.warning?["Google reported warnings; results may be incomplete."]:[]),"","Automated, browser-submitted result for one public page. Not an independently verified audit, accessibility certification or sales prediction.","You requested this email from Multitouch Studio. If you didn't request it, ignore this message."].join("\n");
+  return ["Multitouch | Store Health Check","Tested page: "+display(r.final),...(r.final!==r.target?["Requested page: "+display(r.target)]:[]),"Device: "+r.device+" — single Lighthouse lab run",...FIELDS.map((f,i)=>f+": "+(r.scores[i]===null?"Not available":r.scores[i]+"/100")), "", "Lab measurements:",...r.metrics.map(m=>m.label+": "+(m.value??"Not available")),"","Suggested checks:",...(r.findings.length?r.findings.map(f=>f.title+": "+f.advice):["No supported priority checks were identified. Review the complete Lighthouse report and test key store journeys manually."]),...(r.warning?["Google reported warnings; results may be incomplete."]:[]),"","Automated, browser-submitted result for one public page. Not an independently verified audit, accessibility certification or sales prediction.","You requested this email from Multitouch. If you didn't request it, ignore this message."].join("\n");
 }
 export function classify(scores){
   const services=["Shopify speed optimization","Accessibility review","Technical SEO review","Theme quality review"];
@@ -108,7 +108,7 @@ export default {async fetch(req,env){
     const record=await saved.json();if(!/^rec[a-zA-Z0-9]{14}$/.test(record.id||""))return respond(origin,503,{ok:false});
     let status="Not confirmed",messageId="";
     try{
-      const sent=await fetchWithTimeout("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json","Idempotency-Key":"health-report/"+id},body:JSON.stringify({from:env.EMAIL_FROM,to:[r.email],reply_to:"elli@multitouch.studio",subject:"Your Shopify Store Health Check | Multitouch Studio",text:reportText(r,true)})});
+      const sent=await fetchWithTimeout("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+env.RESEND_API_KEY,"Content-Type":"application/json","Idempotency-Key":"health-report/"+id},body:JSON.stringify({from:env.EMAIL_FROM,to:[r.email],reply_to:"elli@multitouch.studio",subject:"Your Shopify Store Health Check | Multitouch",text:reportText(r,true)})});
       if(sent.ok){const data=await sent.json();if(typeof data.id==="string"&&data.id){messageId=data.id;status="Accepted by provider";}}
       else status="Provider rejected";
     }catch{}
