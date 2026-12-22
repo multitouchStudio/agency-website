@@ -8,6 +8,6 @@ EMAIL_FROM = "Multitouch <reports@reports.multitouch.studio>"
 [[d1_databases]]
 binding = "LIMITS"
 database_name = "multitouch-health-report-limits"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "33e085a6-ebfa-443e-b962-8badf175755e"
 [triggers]
 crons = ["0 4 * * *"]
