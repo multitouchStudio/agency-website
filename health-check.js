@@ -52,12 +52,14 @@ function extract(data,target,device){
   if(scores.every(s=>s.value===null))throw new Error("Google returned no usable category scores for this page.");
   const metrics=METRICS.map(([id,label,unit,divisor,suffix,digits])=>{
     const a=l.audits[id];const v=a?.numericValue;
-    const value=typeof v==="number"&&Number.isFinite(v)&&v>=0&&a.numericUnit===unit?(v/divisor).toFixed(digits)+(suffix?" "+suffix:""):null;
+    const knownUnit=unit==="ms"?["ms","millisecond"].includes(a?.numericUnit):a?.numericUnit===unit;
+    const available=knownUnit&&!["manual","notApplicable","not_applicable","error"].includes(a?.scoreDisplayMode);
+    const value=available&&typeof v==="number"&&Number.isFinite(v)&&v>=0?(v/divisor).toFixed(digits)+(suffix?" "+suffix:""):null;
     return {label,value};
   });
   const findings=[];
   for(const [ids,title,advice] of CHECKS){
-    const failures=ids.map(id=>l.audits[id]).filter(a=>a&&validScore(a.score)&&a.score<.9&&!["manual","notApplicable","informative","error"].includes(a.scoreDisplayMode));
+    const failures=ids.map(id=>l.audits[id]).filter(a=>a&&validScore(a.score)&&a.score<.9&&!["manual","notApplicable","not_applicable","informative","error"].includes(a.scoreDisplayMode));
     if(failures.length)findings.push({title,advice,rank:Math.min(...failures.map(a=>a.score))});
   }
   findings.sort((a,b)=>a.rank-b.rank);
