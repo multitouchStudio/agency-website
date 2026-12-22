@@ -168,8 +168,9 @@ body{position:relative;background:var(--paper)}
 <label for="issue">What’s going wrong?</label><textarea id="issue" name="issue" required maxlength="650" placeholder="What did you expect to happen, and what happened instead?"></textarea>
 <div class="actions"><button class="primary" type="submit">Open email draft</button><button class="secondary" type="button" id="copy">Copy request</button></div>
 <p id="status" aria-live="polite"></p><div id="copy-box" hidden><label for="copy-text">Request to copy</label><textarea id="copy-text" readonly></textarea></div>
-<p class="small" id="privacy">Nothing is submitted or stored here. Review and send the draft from your email app to <a href="mailto:elli@multitouch.studio">elli@multitouch.studio</a>. Please don’t include passwords or customer data.</p></fieldset><noscript><p>Use the email link above to request a review.</p></noscript></form></section>
+<p class="small" id="privacy">Nothing is submitted or stored here. The draft includes the referral source and first site page, if known. Review and send the draft from your email app to <a href="mailto:elli@multitouch.studio">elli@multitouch.studio</a>. Please don’t include passwords or customer data.</p></fieldset><noscript><p>Use the email link above to request a review.</p></noscript></form></section>
 <footer class="proof"><span>Built by Elli Raynai · Multitouch Studio</span><a href="https://www.elliraynai.com/">See Elli’s work</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></footer></main>
+<script src="/attribution.js"></script>
 <script>
 "use strict";
 const checks = [
@@ -209,18 +210,13 @@ function publicStoreURL(raw){
     url.hash=""; url.search=""; return url.href;
   }catch{return null;}
 }
-function sourceTag(){
-  const params=new URLSearchParams(location.search);
-  const raw=(params.get("utm_source")||"").toLowerCase();
-  return /^[a-z0-9_-]{1,40}$/.test(raw)?raw:"direct";
-}
 function makeRequest(){
   store.setCustomValidity(""); issue.setCustomValidity("");
   const url=publicStoreURL(store.value);
   if(!url)store.setCustomValidity("Enter a public storefront link, such as yourstore.com.");
   if(!issue.value.trim())issue.setCustomValidity("Briefly describe the issue.");
   if(!form.reportValidity())return null;
-  return ["Hi Elli,","", "Could you take a look at one issue on my Shopify store?", "", "Store or page: "+url,"Reply email: "+email.value.trim(),"Issue type: "+(chosen?chosen.label:"Not selected"),"",issue.value.trim(),"","Referral source: "+sourceTag()].join("\n");
+  return ["Hi Elli,","", "Could you take a look at one issue on my Shopify store?", "", "Store or page: "+url,"Reply email: "+email.value.trim(),"Issue type: "+(chosen?chosen.label:"Not selected"),"",issue.value.trim(),"",...(window.multitouchAttribution?.lines() || ["Referral source: unknown","Landing page: https://multitouch.studio/shopify-fix/"])].join("\n");
 }
 function clearFieldError(e){e.currentTarget.setCustomValidity("");}
 store.addEventListener("input",clearFieldError);issue.addEventListener("input",clearFieldError);
