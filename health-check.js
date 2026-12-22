@@ -83,15 +83,35 @@ const failure=$("health-failure"),status=$("health-status"),results=$("health-re
 let controller=null,lastTarget="",report=null,lastRun=0,timeout=null,cancelled=false;
 const cfg=window.multitouchHealthReport||{},dialog=$("health-email-dialog"),emailForm=$("health-email-form"),emailSend=$("health-email-send"),emailStatus=$("health-email-status");
 let emailToken="",widget=null,widgetLoad=null,emailBusy=false,modalReport=null,emailDone=false;
+const auditEnabled=typeof cfg.auditEndpoint==="string"&&cfg.auditEndpoint.startsWith("https://")&&typeof cfg.siteKey==="string"&&cfg.siteKey.length>0;
+let auditWidget=null;
 const emailEnabled=typeof cfg.endpoint==="string"&&cfg.endpoint.startsWith("https://")&&typeof cfg.siteKey==="string"&&cfg.siteKey.length>0&&typeof dialog?.showModal==="function";
+function removeAuditChallenge(){
+  if(auditWidget!==null){window.turnstile?.remove(auditWidget);auditWidget=null;}
+  $("health-audit-challenge").hidden=true;
+}
+async function auditChallenge(signal){
+  await loadChallenge();
+  if(signal.aborted)throw new DOMException("Check cancelled","AbortError");
+  const el=$("health-audit-challenge");el.hidden=false;
+  return new Promise((resolve,reject)=>{
+    const abort=()=>reject(new DOMException("Check cancelled","AbortError"));
+    const fail=()=>{signal.removeEventListener("abort",abort);reject(new Error("The verification could not be completed. Please try again."));};
+    signal.addEventListener("abort",abort,{once:true});
+    try{auditWidget=window.turnstile.render("#health-audit-challenge",{sitekey:cfg.siteKey,action:"health_check",size:"flexible",callback:token=>{signal.removeEventListener("abort",abort);resolve(token);},"error-callback":fail,"expired-callback":fail});}
+    catch{fail();}
+  });
+}
 function resetChallenge(){emailToken="";emailSend.disabled=true;if(widget!==null)window.turnstile?.reset(widget);}
 function loadChallenge(){
   if(window.turnstile?.render)return Promise.resolve();
   if(widgetLoad)return widgetLoad;
   widgetLoad=new Promise((resolve,reject)=>{
     const script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;
-    script.onload=()=>window.turnstile?.ready?window.turnstile.ready(resolve):reject(new Error("Challenge unavailable"));
-    script.onerror=()=>{script.remove();widgetLoad=null;reject(new Error("Challenge unavailable"));};document.head.append(script);
+    const fail=()=>{clearTimeout(timer);script.remove();widgetLoad=null;reject(new Error("The verification could not be loaded. Please try again."));};
+    const timer=setTimeout(fail,15000);
+    script.onload=()=>{if(window.turnstile?.ready)window.turnstile.ready(()=>{clearTimeout(timer);resolve();});else fail();};
+    script.onerror=fail;document.head.append(script);
   });return widgetLoad;
 }
 $("health-email-open").addEventListener("click",async()=>{
@@ -162,13 +182,23 @@ form.addEventListener("submit",async e=>{
   const device=new FormData(form).get("device")==="desktop"?"desktop":"mobile";
   lastRun=Date.now();lastTarget=target;report=null;if(dialog.open)dialog.close();failure.hidden=true;results.hidden=true;cancelled=false;
   controller=new AbortController();setBusy(true);
-  status.textContent="Google is running the check. This may take up to two minutes.";
+  status.textContent="Verifying your request…";
   metricEvent("health_check_start");
-  timeout=setTimeout(()=>controller?.abort(),120000);
+  timeout=setTimeout(()=>controller?.abort(),180000);
   try{
-    const res=await fetch(requestURL(target,device),{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",headers:{Accept:"application/json"}});
+    if(!auditEnabled)throw new Error("The test is temporarily unavailable. Use the official checker.");
+    const token=await auditChallenge(controller.signal);
+    removeAuditChallenge();
+    if(controller.signal.aborted)return;
+    status.textContent="Google is running the check. This may take up to two minutes.";
+    const res=await fetch(cfg.auditEndpoint,{method:"POST",signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({target,device,token})});
     if(!res.ok){
-      if(res.status===429||res.status===403)throw new Error("The public PageSpeed service is temporarily rate-limited or unavailable. You can run the same check directly on Google.");
+      let code="";try{code=(await res.json()).code;}catch{}
+      if(code==="audit_limit")throw new Error("The check has reached its usage limit. Try again later or use Google directly.");
+      if(code==="provider_limit")throw new Error("Google is temporarily rate-limiting audits. Please try again later or use the official checker.");
+      if(code==="provider_access"||code==="audit_unconfigured")throw new Error("The test provider is temporarily unavailable. Use the official checker.");
+      if(code==="verification_required"||code==="verification_unavailable")throw new Error("The verification could not be completed. Please try again.");
+      if(code==="audit_timeout")throw new Error("The test timed out. Try the official checker.");
       throw new Error("Google could not run this check. Verify that the store is public and try again, or use the official checker.");
     }
     const data=await res.json();
@@ -179,10 +209,10 @@ form.addEventListener("submit",async e=>{
     if(controller.signal.aborted){
       if(cancelled){status.textContent="Check cancelled. No report generated.";}
       else showError("The check timed out. Google may be busy; try the official checker.");
-    }else if(error instanceof TypeError){showError("The PageSpeed service could not be reached from your browser. Try the official checker.");}
-    else if(error instanceof Error&&/^(?:Google |The public |The test )/.test(error.message)){showError(error.message);}
+    }else if(error instanceof TypeError){showError("The Health Check service could not be reached. Try the official checker.");}
+    else if(error instanceof Error&&/^(?:Google |The check |The verification |The test )/.test(error.message)){showError(error.message);}
     else showError("The check could not be completed. Try the official checker.");
-  }finally{clearTimeout(timeout);controller=null;setBusy(false);}
+  }finally{clearTimeout(timeout);removeAuditChallenge();controller=null;setBusy(false);}
 });
 cancel.addEventListener("click",()=>{if(controller){cancelled=true;controller.abort();}});
 async function copy(text,fallback,feedback=status){

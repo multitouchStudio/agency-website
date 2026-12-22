@@ -25,3 +25,5 @@
 .health-home .health-results{scroll-margin-top:1rem}
 @media(max-width:900px){.health-home .hero-grid{grid-template-columns:1fr;gap:1.8rem;min-height:auto}.home-health-panel{width:100%;max-width:43rem}.health-home .hero-grid h1{font-size:clamp(3.3rem,8vw,5.4rem)}}
 @media(max-width:560px){.health-home .hero-grid h1{font-size:clamp(2.85rem,11vw,4rem)}.health-home .hero-grid .hero-copy .actions{flex-direction:row;align-items:center;gap:.6rem;margin-top:1.1rem}.health-home .hero-grid .hero-copy .actions a{width:auto;min-height:44px;padding:.55rem .9rem;font-size:.85rem}.home-health-panel{padding:1.25rem}.home-health-panel h2{font-size:1.95rem}}
+
+.health-audit-challenge{margin-top:1rem;max-width:100%;min-height:65px;overflow:hidden}
