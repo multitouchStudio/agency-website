@@ -1,0 +1,11 @@
+name = "multitouch-health-reports"
+main = "worker.mjs"
+compatibility_date = "2026-12-22"
+[vars]
+EMAIL_FROM = "" # Set to a verified Resend sender, e.g. Multitouch Studio <reports@your-verified-domain>
+[[d1_databases]]
+binding = "LIMITS"
+database_name = "multitouch-health-report-limits"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+[triggers]
+crons = ["0 4 * * *"]

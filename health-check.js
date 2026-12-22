@@ -1,4 +1,4 @@
-/* Public single-page Lighthouse check. No API key, no backend, no automatic submissions. */
+/* Public single-page Lighthouse check. Public check; optional consent-based report request. */
 (function(){
 "use strict";
 const CATEGORIES=[["performance","Performance"],["accessibility","Accessibility"],["seo","SEO"],["best-practices","Best practices"]];
@@ -81,10 +81,47 @@ const $=id=>document.getElementById(id);
 const form=$("health-form"),controls=$("health-controls"),input=$("store-url"),run=$("health-run"),cancel=$("health-cancel");
 const failure=$("health-failure"),status=$("health-status"),results=$("health-results");
 let controller=null,lastTarget="",report=null,lastRun=0,timeout=null,cancelled=false;
+const cfg=window.multitouchHealthReport||{},dialog=$("health-email-dialog"),emailForm=$("health-email-form"),emailSend=$("health-email-send"),emailStatus=$("health-email-status");
+let emailToken="",widget=null,widgetLoad=null,emailBusy=false,modalReport=null,emailDone=false;
+const emailEnabled=typeof cfg.endpoint==="string"&&cfg.endpoint.startsWith("https://")&&typeof cfg.siteKey==="string"&&cfg.siteKey.length>0&&typeof dialog?.showModal==="function";
+function resetChallenge(){emailToken="";emailSend.disabled=true;if(widget!==null)window.turnstile?.reset(widget);}
+function loadChallenge(){
+  if(window.turnstile?.render)return Promise.resolve();
+  if(widgetLoad)return widgetLoad;
+  widgetLoad=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;
+    script.onload=()=>window.turnstile?.ready?window.turnstile.ready(resolve):reject(new Error("Challenge unavailable"));
+    script.onerror=()=>{script.remove();widgetLoad=null;reject(new Error("Challenge unavailable"));};document.head.append(script);
+  });return widgetLoad;
+}
+$("health-email-open").addEventListener("click",async()=>{
+  if(!report||!emailEnabled||emailBusy)return;
+  modalReport=report;emailDone=false;emailForm.reset();emailStatus.textContent="";emailSend.disabled=true;emailToken="";
+  dialog.showModal();$("health-email-address").focus();
+  try{await loadChallenge();if(!dialog.open)return;if(widget!==null){window.turnstile.remove(widget);widget=null;}
+    widget=window.turnstile.render("#health-turnstile",{sitekey:cfg.siteKey,action:"health_report",size:"flexible",callback:token=>{emailToken=token;emailSend.disabled=emailBusy||emailDone;},
+      "expired-callback":()=>{emailToken="";emailSend.disabled=true;},"error-callback":()=>{emailToken="";emailSend.disabled=true;emailStatus.textContent="The verification could not load. Close and reopen to try again.";}});
+  }catch{emailStatus.textContent="Verification could not load. Close and reopen to try again.";}
+});
+$("health-email-close").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("close",()=>{if(widget!==null){window.turnstile?.remove(widget);widget=null;}emailToken="";emailSend.disabled=true;});
+emailForm.addEventListener("submit",async e=>{
+  e.preventDefault();if(!modalReport||!emailToken||emailBusy||emailDone||!emailEnabled)return;
+  emailBusy=true;emailSend.disabled=true;emailStatus.textContent="Requesting your report…";
+  const token=emailToken;emailToken="";
+  try{
+    const payload={email:$("health-email-address").value.trim(),marketingConsent:$("health-email-consent").checked,token,report:modalReport};
+    const resp=await fetch(cfg.endpoint,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(30000)});
+    const result=await resp.json();
+    if(!resp.ok||result.ok!==true){emailStatus.textContent=resp.status===429?"Report requests are temporarily limited. You can still copy your report.":result.code==="saved_not_sent"?"Your request was saved, but we couldn’t confirm email sending. You can copy the report instead.":"We couldn’t complete the request. Try again or copy your report.";if(result.code==="saved_not_sent")emailDone=true;return;}
+    emailDone=true;emailStatus.textContent="Your report was accepted for sending. Check your inbox and spam folder.";
+  }catch{emailStatus.textContent="We couldn’t confirm the request. You can still copy your report.";}
+  finally{emailBusy=false;if(!emailDone&&dialog.open)resetChallenge();else emailSend.disabled=true;}
+});
 function metricEvent(name){window.multitouchAnalytics?.event(name);}
 function create(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
 function render(r){
-  report=r;results.hidden=false;
+  report=r;results.hidden=false;$("health-email-callout").hidden=!emailEnabled;
   $("health-tested").textContent=r.final+(r.target===r.final?"":" (redirected from "+r.target+")");
   $("health-test-meta").textContent=r.device+" · Lighthouse lab test";
   $("health-warning").hidden=!r.warning;
@@ -123,7 +160,7 @@ form.addEventListener("submit",async e=>{
   input.setCustomValidity("");
   if(Date.now()-lastRun<15000){status.textContent="Please wait a few seconds before running another check.";return;}
   const device=new FormData(form).get("device")==="desktop"?"desktop":"mobile";
-  lastRun=Date.now();lastTarget=target;report=null;failure.hidden=true;results.hidden=true;cancelled=false;
+  lastRun=Date.now();lastTarget=target;report=null;if(dialog.open)dialog.close();failure.hidden=true;results.hidden=true;cancelled=false;
   controller=new AbortController();setBusy(true);
   status.textContent="Google is running the check. This may take up to two minutes.";
   metricEvent("health_check_start");

@@ -1,0 +1,26 @@
+# Health Check email reports
+
+The public GitHub Pages site cannot keep secrets. This separate Cloudflare Worker receives the explicit modal submission and uses Airtable and Resend. No lead or email request is sent during a normal check. The four scores, measured lab values and known suggestions are browser-submitted; do not treat them as independently verified. Marketing consent is optional, the email address is unverified, and no marketing outreach is automated.
+
+## Setup (do not merge the website feature until tested)
+1. In Cloudflare, create a Turnstile widget with allowed hostnames `multitouch.studio` and `www.multitouch.studio`. Use a managed widget. Copy its public site key; store the private secret only as a Worker secret.
+2. In Resend, verify a sender domain (prefer a dedicated subdomain such as reports.multitouch.studio). Add the exact DNS records Resend supplies in Namecheap only if Namecheap hosts your active DNS. Do not modify existing mail MX records. Generate a sending-only key scoped to that sender domain if available. Set EMAIL_FROM in wrangler.toml to your verified sender.
+3. Create an Airtable personal access token with only `data.records:write` for the Multitouch — Marketing Engine base (`appAGPZeb0bj9KuUp`). The existing Health Check Requests table is `tblxjblzAJHfgl8vB`. Do not use a broadly scoped admin credential.
+4. In this directory with Wrangler installed and authenticated:
+   - `npx wrangler d1 create multitouch-health-report-limits`
+   - Replace database_id in wrangler.toml with the returned database ID.
+   - `npx wrangler d1 execute multitouch-health-report-limits --remote --file=schema.sql`
+   - `npx wrangler secret put AIRTABLE_TOKEN`
+   - `npx wrangler secret put RESEND_API_KEY`
+   - `npx wrangler secret put TURNSTILE_SECRET`
+   - `npx wrangler deploy`
+   Put the actual secrets at the prompts only; never in GitHub files or chat.
+5. Set the public endpoint (Worker HTTPS URL plus /report) and public siteKey in /health-report-config.js. The modal CTA stays hidden until both values exist. To verify without publishing, test a controlled preview on an authorized hostname; otherwise merge only once the Worker is configured, then test with your own email address from the live page. Check inbox and Airtable record, including status. If there is an issue, clear both public config values to disable the feature while retaining the original speed check.
+6. Confirm billing/free allowances in the provider dashboards and do not opt into paid upgrades without approval. The D1 reservation enforces ten attempts per UTC day, 100 per UTC month and one per recipient per day, including failures. Limits are intentionally conservative; manually review usage before raising them. The Worker deletes old pseudonymous reservations with a daily scheduled trigger.
+
+## Validation and operational notes
+- `node --test health-report-worker/worker.test.mjs` from the website repository root.
+- The email is plain-text, with untrusted store URLs defanged, and fixed advice only. The Worker validates Turnstile token, hostname, action, request body size, format and scores before writing. It does not fetch arbitrary URLs. Credentials are server-side only.
+- Airtable record is created first. If Resend fails, the record is retained with the status. If a status update fails, it may still say Pending; check provider logs using the timestamp before any manual resend. Accepted by provider is not proof of delivery. Never automatically resend after an uncertain outcome.
+- Requests are not confirmed leads. Review them before adding to the Leads table, and don't send marketing email on an unverified consent checkbox. There's no automated follow-up.
+- In the unlikely event of API abuse, clear public configuration and disable/revoke the Worker email key. Use provider monitoring.
