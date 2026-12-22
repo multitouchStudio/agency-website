@@ -1,0 +1,11 @@
+/* Small nonmodal consent panel using the studio's warm neutral palette. */
+.mt-analytics-banner[hidden]{display:none!important}
+.mt-analytics-banner{position:fixed;z-index:50;inset:auto 1rem 1rem auto;width:min(25rem,calc(100% - 2rem));padding:1rem 1.15rem;border:1px solid #b98f7d;background:#fffaf5;color:#2a1c19;border-radius:14px;box-shadow:0 8px 32px #49241938;font:1rem/1.45 system-ui,sans-serif}
+.mt-analytics-banner h2{margin:0 0 .45rem;font:750 1rem/1.3 system-ui,sans-serif;letter-spacing:0}
+.mt-analytics-banner p{margin:0;color:#493127;font: .9rem/1.45 system-ui,sans-serif}
+.mt-analytics-banner a{color:#a4341c;text-decoration:underline}
+.mt-analytics-actions{display:flex;gap:.5rem;margin-top:.85rem}
+.mt-analytics-actions button{flex:1;min-height:44px;padding:.45rem .65rem;border:1px solid #a06752;border-radius:999px;background:#fff6ef;color:#492419;font:650 .9rem/1.2 system-ui,sans-serif}
+.mt-analytics-actions button:hover{background:#f8e1d1}
+.mt-analytics-preferences{padding:0;border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:.2em;font:inherit;cursor:pointer;text-align:left}
+.mt-analytics-banner :focus-visible,.mt-analytics-preferences:focus-visible{outline:3px solid #a4341c;outline-offset:3px}
