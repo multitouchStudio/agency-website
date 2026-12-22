@@ -3,10 +3,10 @@
   "use strict";
   const ID = "G-095VKRWWBT";
   const KEY = "multitouch.analytics.consent.v1";
-  const EVENTS = new Set(["contact_cta_click","fix_finder_open","inquiry_draft_open","inquiry_copy_intent","direct_email_click","fix_symptom_select"]);
+  const EVENTS = new Set(["contact_cta_click","fix_finder_open","inquiry_draft_open","inquiry_copy_intent","direct_email_click","fix_symptom_select","health_check_open","health_check_start","health_check_complete","health_check_contact_intent"]);
   const SOURCES = new Set(["google","bing","duckduckgo","yahoo","linkedin","reddit","shopify-community","email","referral","unknown"]);
   const MEDIA = new Set(["organic_social","email","organic","referral"]);
-  const ROUTE = /^\/(?:blog\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|services\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|contact\/|shopify-fix\/|about\/|privacy\/|terms\/)?$/;
+  const ROUTE = /^\/(?:blog\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|services\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|contact\/|shopify-fix\/|shopify-health-check\/|about\/|privacy\/|terms\/)?$/;
   const DENIED = {analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};
 
   // Only known campaign values; never send arbitrary query strings, fragments or form values.
@@ -49,6 +49,7 @@
       if (u.origin!==here.origin) return null;
       if (u.pathname==="/contact/" && here.pathname!=="/contact/") return "contact_cta_click";
       if (u.pathname==="/shopify-fix/" && here.pathname!=="/shopify-fix/") return "fix_finder_open";
+      if (u.pathname==="/shopify-health-check/" && here.pathname!=="/shopify-health-check/") return "health_check_open";
     } catch {}
     return null;
   }

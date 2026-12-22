@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const SOURCE = new Set(["google","bing","duckduckgo","yahoo","linkedin","reddit","shopify-community","email","referral","unknown"]);
-  const PATH = /^\/(?:blog\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|services\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|contact\/|shopify-fix\/|about\/)?$/;
+  const PATH = /^\/(?:blog\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|services\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|contact\/|shopify-fix\/|shopify-health-check\/|about\/)?$/;
   const SITE = "https://multitouch.studio";
   function path(value) {
     return typeof value === "string" && value.length <= 160 && PATH.test(value) ? value : null;

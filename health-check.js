@@ -1,0 +1,161 @@
+/* Public single-page Lighthouse check. No API key, no backend, no automatic submissions. */
+(function(){
+"use strict";
+const CATEGORIES=[["performance","Performance"],["accessibility","Accessibility"],["seo","SEO"],["best-practices","Best practices"]];
+const METRICS=[["largest-contentful-paint","Largest Contentful Paint","ms",1000,"s",2],["total-blocking-time","Total Blocking Time","ms",1,"ms",0],["cumulative-layout-shift","Cumulative Layout Shift","unitless",1,"",3],["first-contentful-paint","First Contentful Paint","ms",1000,"s",2]];
+const CHECKS=[
+ [["render-blocking-insight","render-blocking-resources"],"Review render-blocking resources","Inspect which theme or app scripts and styles delay initial rendering; test a targeted change on a duplicate theme."],
+ [["image-delivery-insight","uses-optimized-images","uses-responsive-images","modern-image-formats","offscreen-images"],"Review image delivery","Inspect image dimensions, compression and loading behavior; keep the prominent above-the-fold image readily available."],
+ [["largest-contentful-paint"],"Investigate slow loading of the largest element","Use the full Lighthouse diagnostic to identify the largest visible element before deciding whether images, fonts, scripts or server response contribute."],
+ [["unused-javascript","third-parties-insight","bootup-time","total-blocking-time"],"Investigate JavaScript cost","Review third-party scripts and theme code; measure the impact of a change before removing any app."],
+ [["cumulative-layout-shift","layout-shifts-insight","unsized-images"],"Investigate layout shifts","Check image dimensions and late-loading banners, widgets or fonts that may cause content to move."],
+ [["color-contrast"],"Review color contrast","Check text and controls against their actual backgrounds, including hover and focus states."],
+ [["image-alt"],"Review alternative text","Add useful alt text to meaningful images and correctly mark purely decorative images."],
+ [["button-name","link-name","input-button-name","label"],"Review accessible control names","Ensure buttons, links and inputs have meaningful accessible names and test with keyboard and assistive technology."],
+ [["document-title","meta-description"],"Review SEO page titles and descriptions","Use an accurate, unique title and description reflecting this page’s actual content."],
+ [["is-crawlable","crawlable-anchors"],"Review crawlability","Check index directives and crawlable navigation; verify intended indexing in Search Console."],
+ [["errors-in-console","deprecations"],"Investigate browser warnings","Reproduce the observed problem and inspect theme/app code in a safe preview before making changes."],
+ [["is-on-https"],"Review HTTPS setup","Verify secure storefront resources and resolve insecure requests without exposing private details."]
+];
+const PUBLIC_PATH=/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/?(?:\/)?|(?:(?:[a-z]{2}(?:-[a-z]{2})?)\/)?(?:products|collections|pages|blogs)(?:\/[a-z0-9]+(?:[-_][a-z0-9]+)*){1,3}\/?|collections\/?)?$/i;
+function normalizeStore(raw){
+  if(typeof raw!=="string"||raw.length>300||/\s|\\/.test(raw.trim()))return null;
+  try{
+    const url=new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw.trim())?raw.trim():"https://"+raw.trim());
+    const host=url.hostname;
+    if(url.protocol!=="https:"||url.username||url.password||url.port||host.length>253||
+      !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(host)||
+      /\.(?:localhost|local|internal|test|invalid|example|onion|home|lan|corp)$/i.test(host)||
+      !PUBLIC_PATH.test(url.pathname)||url.pathname.length>160) return null;
+    // Reject routes that commonly refer to private or transactional destinations,
+    // even if mixed into otherwise public-looking paths.
+    if(url.pathname.split("/").some(s=>/^(?:admin|account|checkout|checkouts|orders?|password|cart|challenge|auth|login|preview)$/i.test(s)))return null;
+    url.search="";url.hash="";return url.href;
+  }catch{return null;}
+}
+function requestURL(target,device){
+  const u=new URL("https://www.googleapis.com/pagespeedonline/v5/runPagespeed");
+  u.searchParams.set("url",target);u.searchParams.set("strategy",device==="desktop"?"desktop":"mobile");
+  u.searchParams.set("locale","en");
+  for(const [category] of CATEGORIES)u.searchParams.append("category",category);
+  return u.href;
+}
+function validScore(x){return typeof x==="number"&&Number.isFinite(x)&&x>=0&&x<=1;}
+function scoreLabel(n){return n===null?"Not available":n>=90?"Good":n>=50?"Needs improvement":"Poor";}
+function extract(data,target,device){
+  const l=data?.lighthouseResult;
+  if(!l||l.runtimeError||!l.categories||!l.audits)throw new Error("Google could not complete the test for this page.");
+  const rawFinal=l.finalDisplayedUrl||l.finalUrl;
+  const final=normalizeStore(rawFinal);
+  if(!final)throw new Error("The test ended on a page that does not look like a public storefront. Check that the store is publicly accessible.");
+  const scores=CATEGORIES.map(([id,label])=>({id,label,value:validScore(l.categories[id]?.score)?Math.round(l.categories[id].score*100):null}));
+  if(scores.every(s=>s.value===null))throw new Error("Google returned no usable category scores for this page.");
+  const metrics=METRICS.map(([id,label,unit,divisor,suffix,digits])=>{
+    const a=l.audits[id];const v=a?.numericValue;
+    const value=typeof v==="number"&&Number.isFinite(v)&&v>=0&&a.numericUnit===unit?(v/divisor).toFixed(digits)+(suffix?" "+suffix:""):null;
+    return {label,value};
+  });
+  const findings=[];
+  for(const [ids,title,advice] of CHECKS){
+    const failures=ids.map(id=>l.audits[id]).filter(a=>a&&validScore(a.score)&&a.score<.9&&!["manual","notApplicable","informative","error"].includes(a.scoreDisplayMode));
+    if(failures.length)findings.push({title,advice,rank:Math.min(...failures.map(a=>a.score))});
+  }
+  findings.sort((a,b)=>a.rank-b.rank);
+  // Do not expose raw Lighthouse URLs, audit descriptions, DOM snippets or provider error messages.
+  return {target,final,device:device==="desktop"?"Desktop":"Mobile",scores,metrics,findings:findings.slice(0,4),
+    warning:Array.isArray(l.runWarnings)&&l.runWarnings.length>0};
+}
+function reportText(report,attribution=[]){
+  return ["Shopify Store Health Check — Multitouch Studio", "Tested page: "+report.final,
+    ...(report.target!==report.final?["Requested page: "+report.target]:[]),
+    "Device: "+report.device+" — single Lighthouse lab run",
+    ...report.scores.map(s=>s.label+": "+(s.value===null?"Not available":s.value+"/100")),
+    ...report.metrics.map(m=>m.label+": "+(m.value||"Not available")),
+    ...(report.findings.length?["Suggested checks:",...report.findings.map(f=>"- "+f.title+": "+f.advice)]:["No supported priority checks identified; review the full Lighthouse report."]),
+    ...(report.warning?["Lighthouse reported warnings; results may be incomplete."]:[]),
+    "Automated single-page check; not a full audit or sales forecast.", ...attribution].join("\n");
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={normalizeStore,requestURL,extract,reportText,scoreLabel};}
+if(typeof document==="undefined")return;
+const $=id=>document.getElementById(id);
+const form=$("health-form"),controls=$("health-controls"),input=$("store-url"),run=$("health-run"),cancel=$("health-cancel");
+const failure=$("health-failure"),status=$("health-status"),results=$("health-results");
+let controller=null,lastTarget="",report=null,lastRun=0,timeout=null,cancelled=false;
+function metricEvent(name){window.multitouchAnalytics?.event(name);}
+function create(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
+function render(r){
+  report=r;results.hidden=false;
+  $("health-tested").textContent=r.final+(r.target===r.final?"":" (redirected from "+r.target+")");
+  $("health-test-meta").textContent=r.device+" · Lighthouse lab test";
+  $("health-warning").hidden=!r.warning;
+  $("health-warning").textContent=r.warning?"Google reported warnings during the test. The scores may not represent a normal storefront visit. Review the full report before making changes.":"";
+  const scores=$("health-scores");scores.replaceChildren();
+  for(const s of r.scores){
+    const tone=s.value===null?"unknown":s.value>=90?"good":s.value>=50?"medium":"poor";
+    const card=create("div","health-score "+tone);card.append(create("h3","",s.label));
+    card.append(create("p","health-score-value",s.value===null?"—":String(s.value)+"/100"));
+    const track=create("div","health-score-track");track.setAttribute("aria-hidden","true");
+    const bar=create("span");bar.style.width=(s.value??0)+"%";track.append(bar);card.append(track,create("p","small",scoreLabel(s.value)));scores.append(card);
+  }
+  const metrics=$("health-metrics");metrics.replaceChildren();
+  for(const m of r.metrics){const div=create("div");div.append(create("dt","",m.label),create("dd","",m.value||"Not available"));metrics.append(div);}
+  const list=$("health-recommendations");list.replaceChildren();
+  if(!r.findings.length)list.append(create("li","","No supported priority checks were identified. Review the complete Lighthouse report and test key store journeys manually."));
+  for(const f of r.findings){const li=create("li");li.append(create("strong","",f.title),create("p","",f.advice));list.append(li);}
+  const body=reportText(r,window.multitouchAttribution?.lines()||["Landing page: https://multitouch.studio/shopify-health-check/"]);
+  $("health-mail").href="mailto:elli@multitouch.studio?subject="+encodeURIComponent("Shopify Store Health Check inquiry")+"&body="+encodeURIComponent("Hi Elli,\n\nI'd like to discuss the following report and what to prioritize.\n\n"+body);
+  $("health-copy-box").hidden=true;$("health-report-status").textContent="";
+  $("health-result-heading").focus({preventScroll:false});
+}
+function setBusy(b){
+  run.disabled=b;cancel.hidden=!b;input.readOnly=b;
+  for(const el of form.querySelectorAll("input[type=radio]"))el.disabled=b;
+  results.setAttribute("aria-busy",String(b));
+}
+function showError(message){
+  failure.hidden=false;$("health-error").textContent=message;status.textContent="No report was generated.";
+}
+input.addEventListener("input",()=>input.setCustomValidity(""));
+form.addEventListener("submit",async e=>{
+  e.preventDefault();if(controller)return;
+  const target=normalizeStore(input.value);
+  if(!target){input.setCustomValidity("Enter a public HTTPS storefront homepage, product, collection, page or blog URL.");input.reportValidity();return;}
+  input.setCustomValidity("");
+  if(Date.now()-lastRun<15000){status.textContent="Please wait a few seconds before running another check.";return;}
+  const device=new FormData(form).get("device")==="desktop"?"desktop":"mobile";
+  lastRun=Date.now();lastTarget=target;report=null;failure.hidden=true;results.hidden=true;cancelled=false;
+  controller=new AbortController();setBusy(true);
+  status.textContent="Google is running the check. This may take up to two minutes.";
+  metricEvent("health_check_start");
+  timeout=setTimeout(()=>controller?.abort(),120000);
+  try{
+    const res=await fetch(requestURL(target,device),{signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",headers:{Accept:"application/json"}});
+    if(!res.ok){
+      if(res.status===429||res.status===403)throw new Error("The public PageSpeed service is temporarily rate-limited or unavailable. You can run the same check directly on Google.");
+      throw new Error("Google could not run this check. Verify that the store is public and try again, or use the official checker.");
+    }
+    const data=await res.json();
+    if(controller.signal.aborted)return;
+    const r=extract(data,target,device);
+    render(r);metricEvent("health_check_complete");status.textContent="Your health check is ready.";
+  }catch(error){
+    if(controller.signal.aborted){
+      if(cancelled){status.textContent="Check cancelled. No report generated.";}
+      else showError("The check timed out. Google may be busy; try the official checker.");
+    }else if(error instanceof TypeError){showError("The PageSpeed service could not be reached from your browser. Try the official checker.");}
+    else if(error instanceof Error&&/^(?:Google |The public |The test )/.test(error.message)){showError(error.message);}
+    else showError("The check could not be completed. Try the official checker.");
+  }finally{clearTimeout(timeout);controller=null;setBusy(false);}
+});
+cancel.addEventListener("click",()=>{if(controller){cancelled=true;controller.abort();}});
+async function copy(text,fallback,feedback=status){
+  try{await navigator.clipboard.writeText(text);feedback.textContent="Copied to clipboard.";}
+  catch{fallback();}
+}
+$("health-copy-url").addEventListener("click",()=>copy(lastTarget,()=>{input.focus();input.select();status.textContent="Copy your storefront URL and paste it into Google PageSpeed Insights.";}));
+$("health-mail").addEventListener("click",()=>{if(report)metricEvent("health_check_contact_intent");});
+$("health-copy-report").addEventListener("click",()=>{if(!report)return;copy(reportText(report,window.multitouchAttribution?.lines()||[]),()=>{
+  $("health-copy-box").hidden=false;$("health-copy-text").value=reportText(report,window.multitouchAttribution?.lines()||[]);$("health-copy-text").focus();$("health-copy-text").select();$("health-report-status").textContent="Report text is ready to copy.";
+},$("health-report-status"));});
+controls.disabled=false;
+})();
