@@ -66,7 +66,7 @@ function extract(data,target,device){
     warning:Array.isArray(l.runWarnings)&&l.runWarnings.length>0};
 }
 function reportText(report,attribution=[]){
-  return ["Shopify Store Health Check — Multitouch Studio", "Tested page: "+report.final,
+  return ["Shopify Store Health Check — Multitouch", "Tested page: "+report.final,
     ...(report.target!==report.final?["Requested page: "+report.target]:[]),
     "Device: "+report.device+" — single Lighthouse lab run",
     ...report.scores.map(s=>s.label+": "+(s.value===null?"Not available":s.value+"/100")),
