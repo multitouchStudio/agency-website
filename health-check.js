@@ -96,7 +96,7 @@ async function auditChallenge(signal){
   const el=$("health-audit-challenge");el.hidden=false;
   return new Promise((resolve,reject)=>{
     const abort=()=>reject(new DOMException("Check cancelled","AbortError"));
-    const fail=()=>{signal.removeEventListener("abort",abort);reject(new Error("The verification could not be completed. Please try again."));};
+    const fail=(code)=>{signal.removeEventListener("abort",abort);const safeCode=/^\d{6}$/.test(String(code))?" (code "+code+")":"";reject(new Error("The verification could not be completed"+safeCode+". Please try again."));return true;};
     signal.addEventListener("abort",abort,{once:true});
     try{auditWidget=window.turnstile.render("#health-audit-challenge",{sitekey:cfg.siteKey,action:"health_check",size:"flexible",callback:token=>{signal.removeEventListener("abort",abort);resolve(token);},"error-callback":fail,"expired-callback":fail});}
     catch{fail();}
@@ -104,15 +104,31 @@ async function auditChallenge(signal){
 }
 function resetChallenge(){emailToken="";emailSend.disabled=true;if(widget!==null)window.turnstile?.reset(widget);}
 function loadChallenge(){
-  if(window.turnstile?.render)return Promise.resolve();
   if(widgetLoad)return widgetLoad;
+  if(typeof window.turnstile?.render==="function")return Promise.resolve();
+  // Cloudflare's explicit-render onload callback fires when its API is ready.
+  // Do not require turnstile.ready(): the script can expose render before ready.
   widgetLoad=new Promise((resolve,reject)=>{
-    const script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;
-    const fail=()=>{clearTimeout(timer);script.remove();widgetLoad=null;reject(new Error("The verification could not be loaded. Please try again."));};
-    const timer=setTimeout(fail,15000);
-    script.onload=()=>{if(window.turnstile?.ready)window.turnstile.ready(()=>{clearTimeout(timer);resolve();});else fail();};
-    script.onerror=fail;document.head.append(script);
-  });return widgetLoad;
+    const script=document.createElement("script");
+    let settled=false;
+    function finish(){
+      if(settled||typeof window.turnstile?.render!=="function")return;
+      settled=true;clearTimeout(timer);script.onerror=null;resolve();
+    }
+    function fail(message){
+      if(settled)return;
+      settled=true;clearTimeout(timer);script.remove();
+      widgetLoad=null;reject(new Error(message));
+    }
+    window.multitouchTurnstileLoaded=finish;
+    script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=multitouchTurnstileLoaded";
+    script.async=true;
+    const timer=setTimeout(()=>fail("The verification timed out while loading. Try opening this page in a regular browser or a different network."),30000);
+    script.onload=finish;
+    script.onerror=()=>fail("The verification script could not be reached. Check content blockers or try a different browser or network.");
+    document.head.append(script);
+  });
+  return widgetLoad;
 }
 $("health-email-open").addEventListener("click",async()=>{
   if(!report||!emailEnabled||emailBusy)return;
@@ -120,8 +136,8 @@ $("health-email-open").addEventListener("click",async()=>{
   dialog.showModal();$("health-email-address").focus();
   try{await loadChallenge();if(!dialog.open)return;if(widget!==null){window.turnstile.remove(widget);widget=null;}
     widget=window.turnstile.render("#health-turnstile",{sitekey:cfg.siteKey,action:"health_report",size:"flexible",callback:token=>{emailToken=token;emailSend.disabled=emailBusy||emailDone;},
-      "expired-callback":()=>{emailToken="";emailSend.disabled=true;},"error-callback":()=>{emailToken="";emailSend.disabled=true;emailStatus.textContent="The verification could not load. Close and reopen to try again.";}});
-  }catch{emailStatus.textContent="Verification could not load. Close and reopen to try again.";}
+      "expired-callback":()=>{emailToken="";emailSend.disabled=true;},"error-callback":code=>{emailToken="";emailSend.disabled=true;const safeCode=/^\d{6}$/.test(String(code))?" (code "+code+")":"";emailStatus.textContent="The verification could not load"+safeCode+". Close and reopen to try again.";return true;}});
+  }catch(error){emailStatus.textContent=error instanceof Error&&error.message.startsWith("The verification")?error.message:"Verification could not load. Close and reopen to try again.";}
 });
 $("health-email-close").addEventListener("click",()=>dialog.close());
 dialog.addEventListener("close",()=>{if(widget!==null){window.turnstile?.remove(widget);widget=null;}emailToken="";emailSend.disabled=true;});
