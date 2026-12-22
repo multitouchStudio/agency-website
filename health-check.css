@@ -27,3 +27,23 @@
 @media(max-width:560px){.health-home .hero-grid h1{font-size:clamp(2.85rem,11vw,4rem)}.health-home .hero-grid .hero-copy .actions{flex-direction:row;align-items:center;gap:.6rem;margin-top:1.1rem}.health-home .hero-grid .hero-copy .actions a{width:auto;min-height:44px;padding:.55rem .9rem;font-size:.85rem}.home-health-panel{padding:1.25rem}.home-health-panel h2{font-size:1.95rem}}
 
 .health-audit-challenge{margin-top:1rem;max-width:100%;min-height:65px;overflow:hidden}
+
+/* Score preview and email request share one responsive results dialog. */
+.health-email-dialog{box-sizing:border-box;width:min(calc(100% - 2rem),660px);max-height:90vh;max-height:90dvh;padding:clamp(1.2rem,4vw,2.15rem);overscroll-behavior:contain}
+.health-email-dialog h2{max-width:none;margin:.35rem 2.5rem .5rem 0}
+.health-email-dialog .health-tested{font-size:.95rem;margin-bottom:.25rem}
+.health-email-dialog .health-score-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+.health-email-dialog .health-score{padding:.8rem 1rem}
+.health-email-dialog .health-score h3{font-size:.88rem;margin-bottom:.45rem}
+.health-email-dialog .health-score-value{font-size:clamp(1.35rem,5vw,2rem)}
+.health-email-dialog .health-score-track{margin:.45rem 0;height:5px}
+.health-report-preview{background:#fffaf5;border:1px solid #b98f7d80;border-radius:14px;padding:clamp(1rem,3vw,1.35rem)}
+.health-report-preview h3{font-size:1.35rem;margin:0 0 .4rem}
+.health-report-preview ul{padding-left:1.25rem;margin:.65rem 0;font-size:.9rem;line-height:1.5}
+.health-report-preview form{margin-top:1rem}
+.health-report-preview .health-help{font-size:.8rem;line-height:1.45;margin-top:.5rem}
+.health-report-preview #health-email-status:not(:empty){border:1px solid #b98f7d80;border-radius:10px;padding:.75rem;background:#fff8f1}
+.health-modal-note{margin-top:1rem;line-height:1.4}
+.health-email-dialog [hidden]{display:none!important}
+body:has(.health-email-dialog[open]){overflow:hidden}
+@media(max-width:400px){.health-email-dialog{width:calc(100% - 1rem);padding:1rem}.health-email-dialog .health-score{padding:.7rem}.health-report-preview{padding:.85rem}}

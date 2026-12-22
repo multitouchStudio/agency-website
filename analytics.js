@@ -3,7 +3,7 @@
   "use strict";
   const ID = "G-095VKRWWBT";
   const KEY = "multitouch.analytics.consent.v1";
-  const EVENTS = new Set(["contact_cta_click","fix_finder_open","inquiry_draft_open","inquiry_copy_intent","direct_email_click","fix_symptom_select","health_check_open","health_check_start","health_check_complete","health_check_contact_intent"]);
+  const EVENTS = new Set(["contact_cta_click","fix_finder_open","inquiry_draft_open","inquiry_copy_intent","direct_email_click","fix_symptom_select","health_check_open","health_check_start","health_check_complete","health_check_contact_intent","health_check_results_open","health_check_report_requested"]);
   const SOURCES = new Set(["google","bing","duckduckgo","yahoo","linkedin","reddit","shopify-community","email","referral","unknown"]);
   const MEDIA = new Set(["organic_social","email","organic","referral"]);
   const ROUTE = /^\/(?:blog\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|services\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|contact\/|shopify-fix\/|shopify-health-check\/|about\/|privacy\/|terms\/)?$/;

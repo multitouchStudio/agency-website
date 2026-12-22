@@ -84,10 +84,10 @@ const form=$("health-form"),controls=$("health-controls"),input=$("store-url"),r
 const failure=$("health-failure"),status=$("health-status"),results=$("health-results");
 let controller=null,lastTarget="",report=null,lastRun=0,timeout=null,cancelled=false;
 const cfg=window.multitouchHealthReport||{},dialog=$("health-email-dialog"),emailForm=$("health-email-form"),emailSend=$("health-email-send"),emailStatus=$("health-email-status");
-let emailToken="",widget=null,widgetLoad=null,emailBusy=false,modalReport=null,emailDone=false;
+let emailToken="",widget=null,widgetLoad=null,emailBusy=false,modalReport=null,emailDone=false,modalGeneration=0;
 const auditEnabled=typeof cfg.auditEndpoint==="string"&&cfg.auditEndpoint.startsWith("https://")&&typeof cfg.siteKey==="string"&&cfg.siteKey.length>0;
 let auditWidget=null;
-const emailEnabled=typeof cfg.endpoint==="string"&&cfg.endpoint.startsWith("https://")&&typeof cfg.siteKey==="string"&&cfg.siteKey.length>0&&typeof dialog?.showModal==="function";
+const emailEnabled=typeof cfg.endpoint==="string"&&cfg.endpoint.startsWith("https://")&&typeof cfg.siteKey==="string"&&cfg.siteKey.length>0;
 function removeAuditChallenge(){
   if(auditWidget!==null){window.turnstile?.remove(auditWidget);auditWidget=null;}
   $("health-audit-challenge").hidden=true;
@@ -132,17 +132,42 @@ function loadChallenge(){
   });
   return widgetLoad;
 }
-$("health-email-open").addEventListener("click",async()=>{
-  if(!report||!emailEnabled||emailBusy)return;
-  modalReport=report;emailDone=false;emailForm.reset();emailStatus.textContent="";emailSend.disabled=true;emailToken="";
-  dialog.showModal();$("health-email-address").focus();
-  try{await loadChallenge();if(!dialog.open)return;if(widget!==null){window.turnstile.remove(widget);widget=null;}
-    widget=window.turnstile.render("#health-turnstile",{sitekey:cfg.siteKey,action:"health_report",size:"flexible",callback:token=>{emailToken=token;emailSend.disabled=emailBusy||emailDone;},
-      "expired-callback":()=>{emailToken="";emailSend.disabled=true;},"error-callback":code=>{emailToken="";emailSend.disabled=true;const safeCode=/^\d{6}$/.test(String(code))?" (code "+code+")":"";emailStatus.textContent="The verification could not load"+safeCode+". Close and reopen to try again.";return true;}});
-  }catch(error){emailStatus.textContent=error instanceof Error&&error.message.startsWith("The verification")?error.message:"Verification could not load. Close and reopen to try again.";}
-});
-$("health-email-close").addEventListener("click",()=>dialog.close());
-dialog.addEventListener("close",()=>{if(widget!==null){window.turnstile?.remove(widget);widget=null;}emailToken="";emailSend.disabled=true;});
+function clearEmailWidget(){
+  modalGeneration++;
+  if(widget!==null){window.turnstile?.remove(widget);widget=null;}
+  emailToken="";emailSend.disabled=true;
+}
+async function openResults(){
+  if(!report||dialog.open)return;
+  if(modalReport!==report){
+    modalReport=report;emailDone=false;emailForm.reset();emailStatus.textContent="";emailForm.hidden=false;
+  }
+  if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
+  $("health-result-heading").focus();
+  metricEvent("health_check_results_open");
+  if(!emailEnabled){emailForm.hidden=true;emailStatus.textContent="Email reports are temporarily unavailable. Please try again later.";return;}
+  if(emailDone||emailBusy)return;
+  await prepareEmailChallenge();
+}
+async function prepareEmailChallenge(){
+  clearEmailWidget();const generation=modalGeneration;
+  try{
+    await loadChallenge();if(!dialog.open||generation!==modalGeneration)return;
+    widget=window.turnstile.render("#health-turnstile",{sitekey:cfg.siteKey,action:"health_report",size:"flexible",callback:token=>{if(generation!==modalGeneration)return;emailToken=token;emailSend.disabled=emailBusy||emailDone;},
+      "expired-callback":()=>{emailToken="";emailSend.disabled=true;},"error-callback":code=>{emailToken="";emailSend.disabled=true;const safeCode=/^\\d{6}$/.test(String(code))?" (code "+code+")":"";emailStatus.textContent="The verification could not load"+safeCode+". Close and reopen to try again.";return true;}});
+  }catch(error){if(generation===modalGeneration)emailStatus.textContent=error instanceof Error&&error.message.startsWith("The verification")?error.message:"Verification could not load. Close and reopen to try again.";}
+}
+function closeResults(){
+  if(typeof dialog.close==="function")dialog.close();else{dialog.removeAttribute("open");onResultsClose();}
+}
+function onResultsClose(){
+  if(dialog.open)return;
+  clearEmailWidget();
+  if(!results.hidden)$("health-email-open").focus();
+}
+$("health-email-open").addEventListener("click",openResults);
+$("health-email-close").addEventListener("click",closeResults);
+dialog.addEventListener("close",onResultsClose);
 emailForm.addEventListener("submit",async e=>{
   e.preventDefault();if(!modalReport||!emailToken||emailBusy||emailDone||!emailEnabled)return;
   emailBusy=true;emailSend.disabled=true;emailStatus.textContent="Requesting your report…";
@@ -151,15 +176,15 @@ emailForm.addEventListener("submit",async e=>{
     const payload={email:$("health-email-address").value.trim(),marketingConsent:$("health-email-consent").checked,token,report:modalReport};
     const resp=await fetch(cfg.endpoint,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(30000)});
     const result=await resp.json();
-    if(!resp.ok||result.ok!==true){emailStatus.textContent=resp.status===429?"Report requests are temporarily limited. You can still copy your report.":result.code==="saved_not_sent"?"Your request was saved, but we couldn’t confirm email sending. You can copy the report instead.":"We couldn’t complete the request. Try again or copy your report.";if(result.code==="saved_not_sent")emailDone=true;return;}
-    emailDone=true;emailStatus.textContent="Your report was accepted for sending. Check your inbox and spam folder.";
-  }catch{emailStatus.textContent="We couldn’t confirm the request. You can still copy your report.";}
-  finally{emailBusy=false;if(!emailDone&&dialog.open)resetChallenge();else emailSend.disabled=true;}
+    if(!resp.ok||result.ok!==true){emailStatus.textContent=resp.status===429?"Report requests are temporarily limited. Please try again later.":result.code==="saved_not_sent"?"Your request was saved, but we couldn’t confirm email sending. Contact elli@multitouch.studio for help.":"We couldn’t complete the request. Please try again.";if(result.code==="saved_not_sent"){emailDone=true;emailForm.hidden=true;}return;}
+    emailDone=true;emailForm.hidden=true;emailStatus.textContent="Your report was accepted for sending. Check your inbox and spam folder.";metricEvent("health_check_report_requested");
+  }catch{emailStatus.textContent="We couldn’t confirm the request. Check your inbox before trying again.";}
+  finally{emailBusy=false;if(!emailDone&&dialog.open){if(widget!==null)resetChallenge();else void prepareEmailChallenge();}else emailSend.disabled=true;}
 });
 function metricEvent(name){window.multitouchAnalytics?.event(name);}
 function create(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
 function render(r){
-  report=r;results.hidden=false;$("health-email-callout").hidden=!emailEnabled;
+  report=r;results.hidden=false;
   $("health-tested").textContent=r.final+(r.target===r.final?"":" (redirected from "+r.target+")");
   $("health-test-meta").textContent=r.device+" · Lighthouse lab test";
   $("health-warning").hidden=!r.warning;
@@ -172,15 +197,7 @@ function render(r){
     const track=create("div","health-score-track");track.setAttribute("aria-hidden","true");
     const bar=create("span");bar.style.width=(s.value??0)+"%";track.append(bar);card.append(track,create("p","small",scoreLabel(s.value)));scores.append(card);
   }
-  const metrics=$("health-metrics");metrics.replaceChildren();
-  for(const m of r.metrics){const div=create("div");div.append(create("dt","",m.label),create("dd","",m.value||"Not available"));metrics.append(div);}
-  const list=$("health-recommendations");list.replaceChildren();
-  if(!r.findings.length)list.append(create("li","","No supported priority checks were identified. Review the complete Lighthouse report and test key store journeys manually."));
-  for(const f of r.findings){const li=create("li");li.append(create("strong","",f.title),create("p","",f.advice));list.append(li);}
-  const body=reportText(r,window.multitouchAttribution?.lines()||["Landing page: https://multitouch.studio"+(location.pathname==="/"?"/":"/shopify-health-check/")]);
-  $("health-mail").href="mailto:elli@multitouch.studio?subject="+encodeURIComponent("Shopify Store Health Check inquiry")+"&body="+encodeURIComponent("Hi Elli,\n\nI'd like to discuss the following report and what to prioritize.\n\n"+body);
-  $("health-copy-box").hidden=true;$("health-report-status").textContent="";
-  $("health-result-heading").focus({preventScroll:false});
+  void openResults();
 }
 function setBusy(b){
   run.disabled=b;cancel.hidden=!b;input.readOnly=b;
@@ -192,13 +209,13 @@ function showError(message){
 }
 input.addEventListener("input",()=>input.setCustomValidity(""));
 form.addEventListener("submit",async e=>{
-  e.preventDefault();if(controller)return;
+  e.preventDefault();if(controller)return;if(emailBusy){status.textContent="Please wait for your email request to finish.";return;}
   const target=normalizeStore(input.value);
   if(!target){input.setCustomValidity("Enter a public HTTPS storefront homepage, product, collection, page or blog URL.");input.reportValidity();return;}
   input.setCustomValidity("");
   if(Date.now()-lastRun<15000){status.textContent="Please wait a few seconds before running another check.";return;}
   const device=new FormData(form).get("device")==="desktop"?"desktop":"mobile";
-  lastRun=Date.now();lastTarget=target;report=null;if(dialog.open)dialog.close();failure.hidden=true;results.hidden=true;cancelled=false;
+  lastRun=Date.now();lastTarget=target;report=null;if(dialog.open)closeResults();failure.hidden=true;results.hidden=true;cancelled=false;
   controller=new AbortController();setBusy(true);
   status.textContent="Verifying your request…";
   metricEvent("health_check_start");
@@ -238,9 +255,5 @@ async function copy(text,fallback,feedback=status){
   catch{fallback();}
 }
 $("health-copy-url").addEventListener("click",()=>copy(lastTarget,()=>{input.focus();input.select();status.textContent="Copy your storefront URL and paste it into Google PageSpeed Insights.";}));
-$("health-mail").addEventListener("click",()=>{if(report)metricEvent("health_check_contact_intent");});
-$("health-copy-report").addEventListener("click",()=>{if(!report)return;copy(reportText(report,window.multitouchAttribution?.lines()||[]),()=>{
-  $("health-copy-box").hidden=false;$("health-copy-text").value=reportText(report,window.multitouchAttribution?.lines()||[]);$("health-copy-text").focus();$("health-copy-text").select();$("health-report-status").textContent="Report text is ready to copy.";
-},$("health-report-status"));});
 controls.disabled=false;
 })();
