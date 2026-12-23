@@ -4,7 +4,7 @@
   const ID = "G-095VKRWWBT";
   const KEY = "multitouch.analytics.consent.v1";
   const EVENTS = new Set(["contact_cta_click","fix_finder_open","inquiry_draft_open","inquiry_copy_intent","direct_email_click","fix_symptom_select","health_check_open","health_check_start","health_check_complete","health_check_contact_intent","health_check_results_open","health_check_report_requested"]);
-  const SOURCES = new Set(["google","bing","duckduckgo","yahoo","linkedin","reddit","shopify-community","email","referral","unknown"]);
+  const SOURCES = new Set(["google","bing","duckduckgo","yahoo","linkedin","reddit","shopify-community","email","referral","unknown","chatgpt","chatgpt.com","chat.openai.com","perplexity","perplexity.ai","www.perplexity.ai","gemini","gemini.google.com","copilot","copilot.microsoft.com","claude","claude.ai"]);
   const MEDIA = new Set(["organic_social","email","organic","referral"]);
   const ROUTE = /^\/(?:blog\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|services\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|contact\/|shopify-fix\/|shopify-health-check\/|about\/|privacy\/|terms\/)?$/;
   const DENIED = {analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};
@@ -38,7 +38,7 @@
       const host=u.hostname.toLowerCase();
       if (/^(?:www\.)?google\.(?:com|ca|co\.uk|com\.tr|de|fr|es|com\.au|co\.in|nl|ie|it|co\.jp)$/.test(host) ||
           /^(?:[a-z0-9-]+\.)?(?:bing\.com|duckduckgo\.com|linkedin\.com|reddit\.com)$/.test(host) ||
-          ["search.yahoo.com","lnkd.in","community.shopify.com"].includes(host)) return u.origin+"/";
+          ["search.yahoo.com","lnkd.in","community.shopify.com","chatgpt.com","chat.openai.com","perplexity.ai","www.perplexity.ai","gemini.google.com","copilot.microsoft.com","claude.ai"].includes(host)) return u.origin+"/";
       return "";
     } catch { return ""; }
   }

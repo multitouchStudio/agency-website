@@ -1,7 +1,8 @@
 /* First-entry attribution: no cookies, storage, identifiers or network requests. */
 (function () {
   "use strict";
-  const SOURCE = new Set(["google","bing","duckduckgo","yahoo","linkedin","reddit","shopify-community","email","referral","unknown"]);
+  const SOURCE = new Set(["google","bing","duckduckgo","yahoo","linkedin","reddit","shopify-community","email","referral","unknown","chatgpt","perplexity","gemini","copilot","claude"]);
+  const AI_HOSTS = new Map([["chatgpt.com","chatgpt"],["chat.openai.com","chatgpt"],["perplexity.ai","perplexity"],["www.perplexity.ai","perplexity"],["gemini.google.com","gemini"],["copilot.microsoft.com","copilot"],["claude.ai","claude"]]);
   const PATH = /^\/(?:blog\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|services\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\/)?|contact\/|shopify-fix\/|shopify-health-check\/|about\/)?$/;
   const SITE = "https://multitouch.studio";
   function path(value) {
@@ -9,13 +10,15 @@
   }
   function normalize(value) {
     const s = String(value || "").toLowerCase();
-    return SOURCE.has(s) ? s : null;
+    return SOURCE.has(s) ? s : AI_HOSTS.get(s) || null;
   }
   function hostSource(referrer) {
     try {
       const u = new URL(referrer);
       if (!["https:", "http:"].includes(u.protocol)) return "unknown";
+      if (u.username || u.password) return "unknown";
       const host = u.hostname.toLowerCase();
+      if (AI_HOSTS.has(host)) return AI_HOSTS.get(host);
       if (host === "multitouch.studio" || host === "www.multitouch.studio") return "unknown";
       if (/^(?:www\.)?google\.(?:com|ca|co\.uk|com\.tr|de|fr|es|com\.au|co\.in|nl|ie|it|co\.jp)$/.test(host)) return "google";
       if (host === "bing.com" || host.endsWith(".bing.com")) return "bing";
