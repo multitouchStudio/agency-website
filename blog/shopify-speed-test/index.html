@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify Speed Test: Find What Slows Your Store</title><meta name="description" content="Run a Shopify speed test, compare real visits with lab results, and use a safe checklist to investigate images, apps, scripts, and theme bottlenecks."><link rel="canonical" href="https://multitouch.studio/blog/shopify-speed-test/"><link rel="icon" href="/images/multitouch.ico"><meta property="og:title" content="Shopify Speed Test: Find What Slows Your Store"><meta property="og:description" content="Run a Shopify speed test, compare real visits with lab results, and use a safe checklist to investigate images, apps, scripts, and theme bottlenecks."><meta property="og:url" content="https://multitouch.studio/blog/shopify-speed-test/"><meta property="og:type" content="article"><link rel="stylesheet" href="/agency.css"><link rel="stylesheet" href="/analytics.css"></head>
+<body><div class="gradient-field" aria-hidden="true"><i class="ambient-apricot"></i><i class="ambient-peach"></i><i class="ambient-rose"></i></div><a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="wordmark" href="/" aria-label="Multitouch home">MULTITOUCH</a><nav aria-label="Primary navigation"><a href="/services/">Services</a><a href="/shopify-fix/">Fix Finder</a><a href="/shopify-health-check/">Health Check</a><a href="/case-studies/">Case Studies</a><a href="/blog/" aria-current="page">Articles</a><a href="/about/">About</a></nav><a class="header-link" href="/contact/">Ask Elli <span aria-hidden="true">↗</span></a></header><main id="main" class="shell"><!-- multitouch-publisher: recv2LbPBMk79jK9C 2944c795945390fd43b38036ec99455bfad984f862bb06dd7ab5587ab3c1babf --><article class="article"><section class="hero"><a class="back" href="/blog/">← Articles</a><p class="eyebrow">Shopify performance</p><h1>How to identify what is slowing down your Shopify store</h1><p class="lead">Run a Shopify speed test, compare real visits with lab results, and use a safe checklist to investigate images, apps, scripts, and theme bottlenecks.</p><p class="small">Multitouch · <time datetime="2026-12-25">Dec 25, 2026</time></p></section><div class="article-body"><p>A Shopify speed test is a starting point, not a diagnosis. A low score can point to a problem, but it does not tell you which change will help—or whether that change will affect the parts of your store customers use most.</p>
+<p>Start by comparing real storefront performance with repeatable tests. Then investigate the elements that load on important pages before removing apps or changing your theme.</p>
+<div><h2>1. Compare real visits with lab tests</h2><a href="#1-compare-real-visits-with-lab-tests"><span></span></a></div>
+<p>Performance tools generally show two kinds of information:</p>
+<ul>
+<li>
+<strong>Real-user data</strong> describes visits from actual devices and connections, when enough data is available. It can show how customers experience your store across a range of conditions.</li>
+<li>
+<strong>Lab data</strong> comes from a controlled test. It is useful for reproducing a problem and comparing changes, but one run is not a complete picture of customer experience.</li>
+</ul>
+<p>Shopify’s performance reporting can help you review real-user metrics where available. You can also test public URLs with <a href="https://pagespeed.web.dev/">Google PageSpeed Insights</a>, which may show both field data and lab diagnostics. Field data might be unavailable for a particular page or store.</p>
+<p>Pay attention to the experience behind each metric. For example, a large hero image may delay the appearance of the main content, while a busy browser can make buttons feel slow to respond. Layout shifts can cause shoppers to tap the wrong element as a page loads.</p>
+<p>Record the page URL, device setting, test date, and results. Look for patterns rather than treating one score as a verdict.</p>
+<div><h2>2. Reproduce the issue on mobile and desktop</h2><a href="#2-reproduce-the-issue-on-mobile-and-desktop"><span></span></a></div>
+<p>Test a small set of pages that represent the shopping journey:</p>
+<ol>
+<li>The homepage.</li>
+<li>A collection page with several products.</li>
+<li>A product page with typical images and interactive features.</li>
+<li>The cart page or cart drawer, if relevant to the complaint.</li>
+</ol>
+<p>Run separate mobile and desktop tests. Repeat them rather than relying on a single run, since network conditions and third-party services can vary. Use the same URLs and test settings when comparing results.</p>
+<p>Then visit those pages yourself. On a mobile device, try opening a menu, selecting a product variant, and adding an item to the cart. Note where the page feels delayed, not just where a tool reports a low score. If a problem appears only after an interaction, a page-load test alone may not capture it.</p>
+<div><h2>3. Investigate the likely bottlenecks</h2><a href="#3-investigate-the-likely-bottlenecks"><span></span></a></div>
+<p>Use test diagnostics and your browser’s developer tools to identify what loads slowly or keeps the browser busy. These common areas are worth checking:</p>
+<div><h3>Images and media</h3><a href="#images-and-media"><span></span></a></div>
+<p>Look for oversized images, especially the first large image visible on mobile. Check whether product photos, videos, or background media are being loaded when shoppers cannot yet see them. A high-resolution image may be appropriate for zooming, but the initial page view may not need the same file at the same size.</p>
+<p>Before replacing or compressing images, check the visual result on both mobile and desktop. Keep a copy of the original asset.</p>
+<div><h3>Scripts and third-party services</h3><a href="#scripts-and-third-party-services"><span></span></a></div>
+<p>Review scripts associated with analytics, reviews, chat, advertising, and other features. A diagnostic report may identify a resource that takes time to download or execute. That is a lead to investigate, not proof that the associated service should be removed.</p>
+<p>Note where each feature appears and what it does for shoppers or store operations. A script that matters on product pages may not need to run everywhere, but its loading behavior and configuration need to be checked before changes are made.</p>
+<div><h3>Apps and theme features</h3><a href="#apps-and-theme-features"><span></span></a></div>
+<p>Look for app blocks, embeds, custom code, or theme sections that add content to the affected page. For example, if a product page is noticeably slower than a collection page, compare the features unique to that product template.</p>
+<p>An installed app is not automatically the cause of a slow store. Some add little or no storefront code, while others provide essential functionality. Avoid blanket app removal: uninstalling can disrupt features or data, and it may not remove every related theme customization.</p>
+<div><h2>4. Use a safe diagnostic checklist</h2><a href="#4-use-a-safe-diagnostic-checklist"><span></span></a></div>
+<ul>
+<li>[ ] Choose the page and customer action you want to improve.</li>
+<li>[ ] Save baseline mobile and desktop results, including more than one run.</li>
+<li>[ ] Check whether real-user data supports the issue seen in the lab.</li>
+<li>[ ] List large media, third-party requests, and page-specific features worth investigating.</li>
+<li>[ ] Duplicate the theme before testing potentially disruptive theme or app-display changes.</li>
+<li>[ ] Change one thing at a time on the duplicate, then retest the same page under similar conditions.</li>
+<li>[ ] Check navigation, product options, cart behavior, and visual quality before considering a change for the live store.</li>
+<li>[ ] Document what changed and whether the result was consistent.</li>
+</ul>
+<p>A duplicate theme is useful for isolating many storefront changes, but it may not reproduce every live-store or third-party condition. Treat a test result as evidence to review, not a guarantee of the same outcome for every shopper.</p>
+<div><h2>5. Know when to seek a professional diagnostic</h2><a href="#5-know-when-to-seek-a-professional-diagnostic"><span></span></a></div>
+<p>Consider getting help when the same issue appears across repeated tests, the source is unclear, or the likely fix involves theme code or several interacting services. A diagnostic can help prioritize changes by looking at the affected pages, the suspected bottlenecks, and the features the store needs to keep working.</p>
+<p>For a next step, explore <a href="/services/shopify-speed-optimization/">Shopify speed optimization</a> or <a href="/contact/">request a speed diagnostic</a>. Share your public store link and describe one issue—for example, a product page that feels slow to become usable on mobile. Please do not send passwords or customer data.</p>
+<h2>Related help</h2><p>Explore <a href="/services/shopify-speed-optimization/">Shopify speed optimization</a> or try the <a href="/shopify-fix/">Shopify Fix Finder</a>.</p></div></article><section class="section callout" id="request"><div><p class="eyebrow">One issue at a time</p><h2>Let’s look at your store.</h2><p>Share a public storefront link and what you want to improve. I’ll help identify a practical next step and clarify scope before paid work.</p></div><div class="actions"><a class="start" href="/contact/">Ask Elli <span aria-hidden="true">↗</span></a><a class="secondary" href="/shopify-fix/">Try the Fix Finder</a></div></section></main><footer class="shell footer"><div><a class="wordmark" href="/">MULTITOUCH</a><p class="small">Independent Shopify development studio.</p></div><div class="footer-links"><a href="/contact/">Contact</a><a href="/shopify-fix/">Fix Finder</a><a href="https://www.elliraynai.com/">See Elli’s work</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div><p class="small copyright">Built by Elli Raynai · Multitouch</p></footer><script src="/attribution.js" defer></script><script src="/agency.js" defer></script><script src="/analytics.js" defer></script></body></html>
