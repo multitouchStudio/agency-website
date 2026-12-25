@@ -1,0 +1,11 @@
+/* Multitouch case studies */
+.case-page .hero{padding-bottom:2rem}.case-page .hero h1{max-width:16ch}.case-page .hero h1 em{font-style:normal;color:var(--accent)}
+.case-page figure{margin:0;min-width:0}.case-image{border-radius:1.2rem;border:1px solid var(--line);overflow:hidden;background:#fff;box-shadow:0 12px 30px #51271918}
+.case-image img{display:block;width:100%;height:auto}.case-caption{font-size:.85rem;color:var(--muted);margin-top:.65rem}
+.case-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:2rem 0 0}
+.case-stat{padding:1.25rem 1rem;border-right:1px solid var(--line)}.case-stat:first-child{padding-left:0}.case-stat:last-child{border:0}.case-stat strong{display:block;font-size:clamp(1.15rem,2.5vw,1.8rem);line-height:1.15;letter-spacing:-.04em}.case-stat span{font-size:.85rem;color:var(--muted)}
+.case-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(1rem,4vw,3rem);align-items:start}.case-gallery,.case-work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:1.8rem}
+.case-work article,.case-outcome{border:1px solid var(--line);border-radius:1rem;background:#fffaf4b8;padding:clamp(1.1rem,3vw,1.8rem)}
+.case-work h3{margin:.6rem 0}.case-outcome ul{margin:0 0 .8rem;padding-left:1.1rem}.case-outcome li+li{margin-top:.5rem}
+.case-page .section{margin-top:2rem}.case-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(1.25rem,4vw,3rem);align-items:center;padding:0 0 2rem}.case-card h2{font-size:clamp(2rem,4vw,3.3rem);margin:.35rem 0}.case-card .small{margin-top:.8rem}.case-card .actions{margin-top:1.25rem}.case-card .case-image{display:block}.case-page .case-cta{margin-bottom:2rem}.case-page .case-note{font-size:.85rem;color:var(--muted);margin-top:1rem}.case-back{display:inline-block;margin-bottom:1.5rem;font-weight:650}
+@media(max-width:740px){.case-card,.case-split,.case-gallery,.case-work,.case-stats{grid-template-columns:1fr}.case-stat,.case-stat:first-child{padding:1rem 0;border-right:0;border-bottom:1px solid var(--line)}.case-stat:last-child{border-bottom:0}.case-page .hero{padding-top:2.5rem}.case-page .section{margin-top:1rem}}
