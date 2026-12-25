@@ -9,3 +9,8 @@
 .case-work h3{margin:.6rem 0}.case-outcome ul{margin:0 0 .8rem;padding-left:1.1rem}.case-outcome li+li{margin-top:.5rem}
 .case-page .section{margin-top:2rem}.case-card{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(1.25rem,4vw,3rem);align-items:center;padding:0 0 2rem}.case-card h2{font-size:clamp(2rem,4vw,3.3rem);margin:.35rem 0}.case-card .small{margin-top:.8rem}.case-card .actions{margin-top:1.25rem}.case-card .case-image{display:block}.case-page .case-cta{margin-bottom:2rem}.case-page .case-note{font-size:.85rem;color:var(--muted);margin-top:1rem}.case-back{display:inline-block;margin-bottom:1.5rem;font-weight:650}
 @media(max-width:740px){.case-card,.case-split,.case-gallery,.case-work,.case-stats{grid-template-columns:1fr}.case-stat,.case-stat:first-child{padding:1rem 0;border-right:0;border-bottom:1px solid var(--line)}.case-stat:last-child{border-bottom:0}.case-page .hero{padding-top:2.5rem}.case-page .section{margin-top:1rem}}
+
+/* Keep the project callout readable and the action on one line. */
+.case-page .case-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(1.25rem,4vw,3rem);padding:clamp(1.5rem,4vw,2.75rem);margin-bottom:2rem}
+.case-cta-copy{min-width:0}.case-page .case-cta h2{font-size:clamp(1.65rem,2.7vw,2.35rem);line-height:1.13;letter-spacing:-.045em;margin:.45rem 0 .65rem}.case-cta-copy .prose{max-width:58ch;margin:0}.case-cta-action{justify-self:end;min-width:0}.case-cta-action .start{white-space:nowrap;flex-shrink:0}
+@media(max-width:740px){.case-page .case-cta{grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}.case-cta-action{justify-self:start}}
