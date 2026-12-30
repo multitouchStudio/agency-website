@@ -54,3 +54,125 @@ body{position:relative;background:var(--paper)}
 
 /* Keep skip link and small screens accessible. */
 @media(max-width:900px){.example{transform:none}}
+
+/* Self-hosted Latin cuts. Licences are included in /fonts. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans_400Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans_700Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --paper:#fbf8f3;
+  --ink:#211e19;
+  --muted:#574f48;
+  --line:#34281e38;
+  --accent:#a53514;
+}
+body { font-family:"DM Sans",Arial,sans-serif }
+.gradient-field { opacity:.32 }
+h1 { letter-spacing:-.045em; line-height:1.02; text-wrap:balance }
+h2,h3,.service-card h3 { letter-spacing:-.035em; text-wrap:balance }
+.eyebrow { font:700 .75rem/1.5 "DM Sans",Arial,sans-serif; letter-spacing:.12em }
+.mast { min-height:5.75rem }
+.wordmark {
+  display:inline-flex;
+  align-items:center;
+  gap:.6rem;
+  color:var(--ink);
+  font-size:1.25rem;
+  letter-spacing:-.045em;
+  line-height:1;
+}
+.wordmark::before {
+  content:"";
+  display:block;
+  width:.44em;
+  height:1.18em;
+  border-radius:1rem;
+  background:#e84c12;
+  transform:skew(-23deg);
+  box-shadow:.51em 0 #e84c12, 1.02em 0 #e84c12;
+  margin:0 1.12em 0 .22em;
+}
+.mast nav a,.header-link { color:var(--ink); font-weight:400; font-size:.94rem }
+.mast nav a:hover,.mast nav a[aria-current] { color:var(--accent) }
+.header-link,.menu-toggle {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:1rem;
+  min-height:44px;
+  font-weight:700;
+  font-size:.91rem;
+  border:1px solid var(--ink);
+  padding:.5rem 1.25rem;
+  border-radius:100px;
+  background:transparent;
+  color:var(--ink);
+}
+.header-link:hover,.menu-toggle[aria-expanded="true"],.start {
+  background:var(--ink);
+  color:white;
+  border-color:var(--ink);
+  box-shadow:none;
+}
+.start:hover { background:var(--accent); border-color:var(--accent) }
+.callout .start:hover { color:var(--ink); background:white }
+.start span,.header-link span { font:1.2rem/1 Arial,sans-serif }
+.menu-toggle { display:none }
+@media(max-width:900px) {
+  .mast { min-height:4.75rem; gap:.65rem }
+  .mast .header-link { margin-left:auto }
+  .menu-toggle { display:inline-flex; order:2; padding-inline:.95rem }
+  .menu-toggle[aria-expanded="false"] + nav { display:none }
+  .mast nav { display:grid; grid-template-columns:repeat(2,1fr); gap:0 1rem }
+  .mast nav a { padding-block:.7rem; border-top:1px solid var(--line) }
+}
+@media(max-width:540px) {
+  .mast .wordmark { font-size:1.02rem; gap:.48rem }
+  .mast .header-link { padding:0; border:none; gap:.3rem; font-size:.875rem }
+  .mast .header-link:hover { color:var(--accent); background:none }
+  .menu-toggle { padding-inline:.75rem; font-size:.875rem }
+}
+@media(max-width:365px) {
+  .mast { gap:.4rem }
+  .mast .wordmark { font-size:.9rem }
+}
+/* A drawn arrow avoids platform-specific emoji substitutions. */
+:is(.start,.secondary,.header-link,.text-link,.offerings h3,.service-card h3) > span[aria-hidden="true"]:not([class]) {
+  flex:none;
+  display:inline-block;
+  width:1.05rem;
+  height:1.05rem;
+  font-size:0;
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 17 16 4M4 4h12v12' fill='none' stroke='black' stroke-width='1.7'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media(max-width:365px) {
+  .mast .header-link > span[aria-hidden="true"]:not([class]) { display:none }
+}
+@media(min-width:901px) and (max-width:1080px) {
+  .mast nav { gap:1rem }
+  .mast nav a { font-size:.89rem }
+}
+.hero h1 { font-weight:400 }
+.mast .header-link { text-decoration:none }
+/* Keep the consent controls legible in the same typeface, including at high zoom. */
+body .mt-analytics-banner {
+  font-family:inherit;
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:0 6px 32px #201c1412;
+  max-height:calc(100dvh - 2rem);
+  overflow:auto;
+}
+body .mt-analytics-banner :is(h2,p,button) { font-family:inherit }
+body .mt-analytics-actions button { color:var(--ink); background:transparent; border-color:var(--ink) }
+body .mt-analytics-actions button:hover { background:#f4e2d5 }
