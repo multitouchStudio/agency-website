@@ -1,0 +1,215 @@
+@font-face {
+  font-family:"Cormorant Garamond";
+  src:url("/fonts/CormorantGaramond_400Regular_Italic.woff2") format("woff2");
+  font-weight:400;
+  font-style:italic;
+  font-display:swap;
+}
+.studio {
+  background:radial-gradient(ellipse 70% 40rem at 78% 23rem,#ffdfc9,transparent 82%),var(--paper);
+}
+.studio .gradient-field { display:none }
+.studio .shell { width:min(89%,82rem) }
+.studio #main { z-index:auto }
+.intro {
+  display:grid;
+  grid-template-columns:52% 48%;
+  align-items:center;
+  padding:clamp(3rem,4vw,4rem) 0;
+}
+.sculpture {
+  width:105%;
+  height:auto;
+  margin-left:-1%;
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+.intro-copy { position:relative; z-index:1 }
+.kicker,.marker .kicker {
+  display:flex;
+  align-items:center;
+  gap:.8rem;
+  font:700 .73rem/1.5 "DM Sans",Arial,sans-serif;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  margin:0;
+  color:var(--ink);
+}
+.kicker::before {
+  content:"";
+  flex:none;
+  width:.52rem;
+  height:.52rem;
+  border-radius:50%;
+  background:#ef5516;
+}
+.intro h1 {
+  font-weight:400;
+  font-size:min(6.65vw,6.15rem);
+  line-height:1;
+  letter-spacing:-.05em;
+  margin:1.8rem 0;
+  max-width:none;
+}
+.studio em {
+  font-family:"Cormorant Garamond","Times New Roman",serif;
+  font-size:1.09em;
+  line-height:.97;
+  letter-spacing:-.035em;
+  font-weight:400;
+}
+.intro .lead {
+  font-size:clamp(1.06rem,1.38vw,1.25rem);
+  line-height:1.56;
+  max-width:min(95%,26em);
+  letter-spacing:-.015em;
+}
+.links,.marker,.text-link { display:flex; align-items:center }
+.links { gap:1rem 2rem; flex-wrap:wrap; margin-top:2rem }
+.links .start { padding:.95rem 1.55rem; gap:1.4rem; width:auto; font-size:.96rem; font-weight:700 }
+.text-link {
+  display:inline-flex;
+  text-decoration:none;
+  color:var(--ink);
+  font-size:.96rem;
+  letter-spacing:-.015em;
+  gap:.7rem;
+  font-weight:700;
+  min-height:44px;
+}
+.text-link span { font:1.25rem/1 Arial,sans-serif; transition:transform .24s }
+.text-link:hover,.project:hover .text-link { text-decoration:underline; text-underline-offset:.35em }
+.text-link:hover span,.project:hover .text-link span { transform:translateX(.2rem) }
+.marker {
+  border-top:1px solid var(--line);
+  justify-content:space-between;
+  padding:1.5rem 0;
+  gap:1rem;
+}
+.project {
+  display:grid;
+  grid-template-columns:59% 41%;
+  align-items:stretch;
+  background:#efeae3;
+  text-decoration:none;
+  color:inherit;
+  border-radius:1rem;
+  overflow:hidden;
+}
+.project-art {
+  background:linear-gradient(125deg,#312a48,#82718e);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding-top:10%;
+  overflow:hidden;
+}
+.project-art img {
+  width:81%;
+  height:auto;
+  display:block;
+  border-radius:.6rem .6rem 0 0;
+  box-shadow:0 10px 45px #140d2990;
+  transition:transform .5s ease;
+}
+.project:hover img { transform:scale(1.02); transform-origin:bottom }
+.project-copy { padding:clamp(1.8rem,4.2vw,4.5rem); align-self:center }
+.project-copy h3,.editorial h2,.closing h2 {
+  font-weight:400;
+  font-size:clamp(3rem,5vw,4.75rem);
+  letter-spacing:-.055em;
+  line-height:1.02;
+  margin:0 0 1.25rem;
+}
+.project-copy h3,.check h2,.closing h2 { margin-top:1.65rem }
+.project-copy .text-link,#choose { margin-top:1.5rem }
+.project-copy p:not(.eyebrow),.editorial > div:first-child > p:not(.kicker),.offerings p,.closing p:not(.kicker) {
+  color:var(--muted);
+  font-size:clamp(1rem,1.25vw,1.125rem);
+  max-width:46ch;
+}
+.feature,.expertise { padding-bottom:clamp(3rem,7vw,7rem) }
+.editorial { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,6fr); gap:6% }
+.expertise .editorial { padding-top:2.25rem }
+.offerings a { display:block; text-decoration:none; color:inherit }
+.offerings a+a { border-top:1px solid var(--line); padding-top:1.7rem; margin-top:1.7rem }
+.offerings h3 {
+  font-size:clamp(1.5rem,2.45vw,2.25rem);
+  font-weight:400;
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+  margin-bottom:.68rem;
+}
+.offerings a:hover h3 { color:var(--accent) }
+.offerings h3 span { font:1.45rem/1.3 Arial,sans-serif; color:var(--accent) }
+.offerings a p:not(.kicker) { max-width:52ch; padding-right:2rem; font-size:1rem }
+.check {
+  border-block:1px solid var(--line);
+  scroll-margin-top:1rem;
+  padding:clamp(3rem,6vw,6rem) 0;
+  align-items:center;
+}
+.check .home-health-panel {
+  background:#f3ede6;
+  border:none;
+  border-radius:1rem;
+  padding:clamp(1.45rem,3vw,3rem);
+  box-shadow:none;
+  max-width:none;
+}
+.check .health-form { margin:0 }
+.check .home-health-panel .health-help,.check .home-health-panel .home-health-note { font-size:.91rem }
+.check .home-health-note a { white-space:normal }
+.check .health-device label { background:var(--paper) }
+.check .health-device label:has(input:checked) { background:#ffdeca }
+.closing { padding:clamp(4rem,8vw,8rem) 0 }
+.closing h2 { font-size:clamp(3.25rem,7vw,7rem) }
+.closing p:not(.kicker) { max-width:55ch }
+.studio .footer { padding-block:2.5rem }
+@media(max-width:1020px) {
+  .links { gap:1rem }
+  .intro .start { padding:.85rem 1.1rem; gap:.6rem }
+  .intro .text-link { gap:.35rem; font-size:.9rem }
+  .project { grid-template-columns:53% 47% }
+  .project-art { align-items:center; padding:0 }
+  .project-art img { border-radius:.5rem }
+}
+@media(max-width:800px) {
+  .intro { grid-template-columns:1fr; padding-bottom:2rem; gap:2.25rem }
+  .intro h1 { font-size:min(12.6vw,5.5rem); margin:1.35rem 0 }
+  .sculpture { width:min(92%,26rem); margin:auto }
+  .studio { background:radial-gradient(ellipse 95% 23rem at 60% 36rem,#ffdfc9,transparent),var(--paper) }
+  .links { margin-top:1.5rem }
+  .project,.editorial { grid-template-columns:1fr; gap:0 }
+  .expertise .editorial { padding-top:.5rem }
+  .editorial h2 { margin-bottom:2rem }
+  .project-art { padding-top:8% }
+  .project-art img { border-radius:.5rem .5rem 0 0 }
+  .check { gap:1.5rem }
+  .check h2 { margin:1.25rem 0 }
+  .marker { padding:1rem 0 }
+}
+@media(max-width:540px) {
+  .studio .shell { width:calc(100% - 2.5rem) }
+  .intro { padding-top:2.65rem; gap:1.8rem }
+  .intro h1 { font-size:13vw }
+  .intro .lead { max-width:none; font-size:1.04rem }
+  .kicker,.marker .kicker { font-size:.66rem; gap:.6rem; letter-spacing:.12em }
+  .intro .links { gap:.65rem 1rem }
+  .intro .start,.intro .text-link { font-size:.875rem }
+  .intro .start { padding:.74rem 1rem }
+  .marker .text-link { font-size:.9rem; gap:.4rem }
+  .project-copy,.check .home-health-panel { padding:1.3rem }
+  .check .health-device { gap:.4rem }
+  .check .health-device label { padding:.5rem .7rem; font-size:.9rem; gap:.35rem }
+  .offerings a p:not(.kicker) { padding-right:0 }
+  .closing .links { gap:.65rem 1.25rem }
+}
+.intro .text-link span { rotate:135deg }
+.intro .text-link:hover span { transform:translate(.1rem,-.1rem) }
+@media(max-width:365px) {
+  .intro .links { gap:.45rem }
+  .intro .start { padding-inline:.6rem }
+  .intro .start,.intro .text-link { font-size:.83rem; gap:.35rem }
+}

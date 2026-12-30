@@ -96,3 +96,27 @@ if(document.querySelector('.demo-picks')){
 
 
 }
+// Keep the full navigation available when JavaScript is disabled.
+(() => {
+  const nav = document.querySelector('.mast nav');
+  if (!nav) return;
+  const menu = document.createElement('button');
+  menu.type = 'button';
+  menu.className = 'menu-toggle';
+  nav.id ||= 'site-navigation';
+  menu.setAttribute('aria-controls', nav.id);
+  const setOpen = open => {
+    menu.setAttribute('aria-expanded', String(open));
+    menu.textContent = open ? 'Close' : 'Menu';
+  };
+  setOpen(false);
+  nav.before(menu);
+  menu.addEventListener('click', () => setOpen(menu.getAttribute('aria-expanded') !== 'true'));
+  nav.parentElement.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  matchMedia('(max-width: 900px)').addEventListener?.('change', () => setOpen(false));
+})();
