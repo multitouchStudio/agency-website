@@ -17,34 +17,129 @@
   align-items:center;
   padding:clamp(3rem,4vw,4rem) 0;
 }
-.glass-study {
-  width:105%;
+/* Fictional storefront. Both layers share one frame and one range control. */
+.store-demo {
+  container-type:inline-size;
+  min-width:0;
   position:relative;
-  margin-left:-1%;
-  mix-blend-mode:multiply;
+  aspect-ratio:100 / 96;
 }
-.sculpture {
-  display:block;
-  width:100%;
-  height:auto;
-  pointer-events:none;
+.store-reveal {
+  --split:74%;
+  position:absolute;
+  inset:2% 2% 2% 4%;
+  border-radius:1.4cqw;
+  overflow:hidden;
+  box-shadow:0 2.5cqw 7cqw -3cqw #41230e63;
+  background:#686467;
+  line-height:1.25;
+  user-select:none;
 }
-.glass-study canvas {
+.store-finish,.store-finish img,.store-finish::before,.store-wire,.store-slider {
   position:absolute;
   inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
 }
-.glass-study::after {
+.store-finish { color:white }
+.store-finish img { width:100%; height:100%; object-fit:cover }
+.store-finish::before {
   content:"";
+  z-index:1;
+  background:linear-gradient(90deg,#1c1e2147,transparent 65%),linear-gradient(0deg,#2413056e,transparent 56%);
+}
+.store-nav {
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:11cqw;
+  margin:0 4cqw;
+  font-size:2cqw;
+  letter-spacing:.055em;
+  border-bottom:1px solid #ffffff69;
+}
+.store-nav b { font-size:4.2cqw; line-height:1; letter-spacing:-.06em }
+.store-copy { position:absolute; z-index:1; bottom:7%; left:5%; font-size:2.6cqw }
+.store-copy small { font-size:1.85cqw; letter-spacing:.14em; font-weight:700 }
+.store-copy div {
+  font-size:11.2cqw;
+  line-height:.92;
+  letter-spacing:-.08em;
+  margin:2.5cqw 0 4.5cqw;
+  font-weight:700;
+}
+.store-copy span {
+  display:inline-block;
+  background:#fff;
+  color:#161916;
+  border-radius:10cqw;
+  padding:1.9cqw 3.1cqw;
+  font-size:2.4cqw;
+  font-weight:700;
+}
+.store-wire {
+  z-index:2;
+  background:#f4f3ef;
+  color:#888782;
+  clip-path:inset(0 0 0 var(--split));
+}
+.store-wire .store-nav { border-color:#9999 }
+.store-placeholder {
   position:absolute;
-  inset:87% 10% 0;
+  inset:17% 4.5% 5%;
+  border:1px solid #b1afa9;
   background:
-    radial-gradient(ellipse 32% 26% at 48% 47%,#bd490b42,transparent),
-    radial-gradient(ellipse 49% 46% at 50% 50%,#ff9e4b7a,transparent);
-  mix-blend-mode:multiply;
+    linear-gradient(to bottom right,transparent 49.85%,#b1afa9 50%,transparent 50.15%),
+    linear-gradient(to top right,transparent 49.85%,#b1afa9 50%,transparent 50.15%);
+}
+.store-lines { position:absolute; top:45%; left:9%; width:42% }
+.store-lines i { display:block; height:4cqw; width:96%; margin:2cqw 0; background:#b9b8b2 }
+.store-lines i:nth-child(2) { width:76% }
+.store-lines i:nth-child(3) { width:80%; height:1.4cqw }
+.store-lines i:last-child { width:60%; height:6cqw; border-radius:4cqw }
+.store-divider {
+  position:absolute;
+  inset:0;
+  z-index:3;
   pointer-events:none;
+  background:linear-gradient(90deg,transparent calc(var(--split) - 1px),white 0 calc(var(--split) + 1px),transparent 0);
+}
+.store-divider span {
+  --size:max(40px,8cqw);
+  position:absolute;
+  top:50%;
+  left:clamp(var(--size) / 2,var(--split),100% - var(--size) / 2);
+  transform:translate(-50%,-50%);
+  display:grid;
+  place-items:center;
+  background:white;
+  color:#211d19;
+  border-radius:50%;
+  width:var(--size);
+  aspect-ratio:1;
+  box-shadow:0 1cqw 3cqw #18110d33;
+}
+.store-slider {
+  z-index:4;
+  appearance:none;
+  left:-20px;
+  right:-20px;
+  width:calc(100% + 40px);
+  height:100%;
+  margin:0;
+  opacity:0;
+  cursor:ew-resize;
+  touch-action:pan-y pinch-zoom;
+}
+/* Offset the thumb radius so a tap maps to the full width of the artwork. */
+.store-slider::-webkit-slider-thumb { appearance:none; width:40px; height:40px }
+.store-slider::-moz-range-thumb { width:40px; height:40px; border:0 }
+.store-reveal:has(:focus-visible) { outline:3px solid #af3b14; outline-offset:4px }
+.store-reveal:focus-within .store-divider span { outline:2px solid #352921 }
+.store-reveal:has(.store-slider[hidden]) .store-divider span { display:none }
+@container (max-width:430px) {
+  .store-copy small { font-size:2.2cqw }
+  .store-copy span { font-size:3cqw }
 }
 .intro-copy { position:relative; z-index:1 }
 .kicker,.marker .kicker {
@@ -200,7 +295,7 @@
 @media(max-width:800px) {
   .intro { grid-template-columns:1fr; padding-bottom:2rem; gap:2.25rem }
   .intro h1 { font-size:min(12.6vw,5.5rem); margin:1.35rem 0 }
-  .glass-study { width:min(92%,26rem); margin:auto }
+  .store-demo { width:min(100%,470px); margin:auto }
   .studio { background:radial-gradient(ellipse 95% 23rem at 60% 36rem,#ffdfc9,transparent),var(--paper) }
   .links { margin-top:1.5rem }
   .project,.editorial { grid-template-columns:1fr; gap:0 }
