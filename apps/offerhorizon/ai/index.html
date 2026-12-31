@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OfferHorizon AI transparency · Multitouch</title>
+  <meta name="description" content="See which details OfferHorizon sends to OpenAI for market research and calculator explanations, how to check results and how to turn off weekly checks.">
+  <link rel="canonical" href="https://multitouch.studio/apps/offerhorizon/ai/">
+  <link rel="icon" href="/images/multitouch.ico">
+  <meta property="og:title" content="OfferHorizon AI transparency · Multitouch">
+  <meta property="og:description" content="See which details OfferHorizon sends to OpenAI for market research and calculator explanations, how to check results and how to turn off weekly checks.">
+  <meta property="og:url" content="https://multitouch.studio/apps/offerhorizon/ai/">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="/agency.css">
+  <link rel="stylesheet" href="/apps/offerhorizon/policies.css">
+  <script src="/agency.js" defer></script>
+</head>
+<body class="offerhorizon">
+  <a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="wordmark" href="/" aria-label="Multitouch home">MULTITOUCH</a><nav aria-label="Primary navigation"><a href="/services/">Services</a><a href="/shopify-fix/">Fix Finder</a><a href="/shopify-health-check/">Health Check</a><a href="/case-studies/">Case Studies</a><a href="/blog/">Articles</a><a href="/about/">About</a></nav><a class="header-link" href="/contact/">Ask Elli <span aria-hidden="true">↗</span></a></header>
+  <main id="main" class="shell" tabindex="-1">
+    <div class="policy-menu">
+      <p>OfferHorizon</p>
+      <nav aria-label="OfferHorizon policies">
+        <a href="/apps/offerhorizon/privacy/">Privacy<span>&nbsp;policy</span></a>
+        <a href="/apps/offerhorizon/terms/">Terms<span>&nbsp;of service</span></a>
+        <a href="/apps/offerhorizon/ai/" aria-current="page">AI transparency</a>
+      </nav>
+    </div>
+    <header class="policy-intro">
+      <h1>AI transparency</h1>
+      <p class="lead">AI can find competing offers and explain a calculation. You can compare discounts and free shipping without sending anything to OpenAI.</p>
+      <p class="small">Last updated <time datetime="2026-12-31">December 31, 2026</time></p>
+    </header>
+    <div class="policy-layout">
+      <nav class="contents" aria-label="On this page">
+        <p class="eyebrow">On this page</p>
+        <ol>
+          <li><a href="#calculator">What works without AI</a></li>
+          <li><a href="#research">Competitor research</a></li>
+          <li><a href="#explanations">Calculator explanations</a></li>
+          <li><a href="#monitoring">Weekly checks</a></li>
+          <li><a href="#verify">Checking a result</a></li>
+          <li><a href="#data">Data use and feedback</a></li>
+        </ol>
+      </nav>
+      <div class="policy-text">
+        <h2 id="calculator" tabindex="-1">What works without AI?</h2>
+        <p>OfferHorizon uses formulas to compare prices, shipping, discounts and estimated earnings. It also calculates how many orders would be needed to keep total earnings steady. You can use these tools, add items to a watchlist and reopen saved reports without starting a new AI request.</p>
+        <p>For example, if you charge $12 for shipping and stop charging it, the calculator removes $12 from the buyer’s total and recalculates payment fees. With a 2.9% payment fee and all other costs unchanged, estimated earnings fall by about $11.65 per order. AI can explain that difference. It does not choose the numbers or change your store.</p>
+
+        <h2 id="research" tabindex="-1">Finding competing offers</h2>
+        <p>In <strong>Market intelligence</strong>, select a product variant, market and delivery city or region. Review the sharing notice, check the consent box and choose <strong>Find competing offers</strong>. This asks OpenAI to search the web for public listings.</p>
+        <dl>
+          <dt>What goes to OpenAI</dt>
+          <dd>The product and variant title, vendor, barcode and options when available, currency, country and delivery city or region. We include your store domain to exclude your own listings. Search providers may receive search queries based on these details.</dd>
+          <dt>What stays out of this request</dt>
+          <dd>Your catalogue price, unit cost, fees, earnings target and Shopify credentials. Check that your product titles and options contain only details suitable for public searches.</dd>
+          <dt>What comes back</dt>
+          <dd>Up to five possible offers with links to sources. There may be no match. OfferHorizon saves completed research in your shop’s history, including the product price, available cost and settings used for the comparison.</dd>
+        </dl>
+
+        <h2 id="explanations" tabindex="-1">Explaining an offer</h2>
+        <p>In <strong>Offer calculator</strong>, leave <strong>Include AI explanation</strong> unchecked to calculate offers without OpenAI. If you check it and run the calculation, OpenAI receives more financial detail than it does for a competitor search.</p>
+        <p>This includes the product title and currency, price, unit cost, shipping cost and charge, fees, shopper budget, discount, minimum earnings, scenario, competitor notes and calculated options. The model summarizes the trade-offs without searching the web. The explanation is separate from saved research.</p>
+        <p>Use made-up shopping scenarios and public offer information. Never include personal information, order details, street addresses, passwords or API keys. Review the checkbox before each submission.</p>
+
+        <h2 id="monitoring" tabindex="-1">Controlling weekly checks</h2>
+        <p>Adding a variant in <strong>Competitive monitoring</strong> leaves it on manual research. If weekly checks are available, you can consent for that variant and choose <strong>Enable weekly checks</strong>. Your first check can run as soon as the scheduler runs. Future checks use updated product details and the same fields as <a href="#research">manual research</a>, even while you are away.</p>
+        <ul>
+          <li><strong>Pause</strong> stops future checks temporarily. <strong>Resume</strong> can restart them under your existing permission.</li>
+          <li><strong>Turn off automatic checks</strong> withdraws permission for future checks and keeps the item on your watchlist.</li>
+          <li><strong>Remove</strong> takes the variant off your watchlist. To erase a past report, open it in <strong>Research history</strong> and choose <strong>Delete report</strong>, then <strong>Delete permanently</strong>.</li>
+        </ul>
+        <p>Requests already sent cannot be recalled. In <strong>Plan and AI usage</strong>, each automatic attempt counts toward both automatic and research limits. Attempts can count even if they fail or are interrupted. Monthly allowances reset at the start of each UTC calendar month. Daily and shared service limits also apply.</p>
+
+        <h2 id="verify" tabindex="-1">Before you match a price</h2>
+        <p>AI can confuse similar products, miss conditions or show stale prices. A linked source helps you check an offer. It does not prove that the offer is current or available to your buyer.</p>
+        <ol>
+          <li>Open the source and match the model, variant, condition, quantity and stock status. Check for membership or subscription requirements.</li>
+          <li>Confirm the currency, pre-tax price and shipping for the same destination. If shipping is unknown, leave the offer unverified. Never assume it is free.</li>
+          <li>Confirm only the offers you checked. Review your own costs and earnings target before deciding whether to change a price in Shopify.</li>
+        </ol>
+        <p>“Verified” means someone at your shop confirmed the details. Comparisons use the lowest delivered total among the offers you confirmed. A report cannot establish the lowest price across the market, predict sales or guarantee visibility in AI shopping results.</p>
+
+        <h2 id="data" tabindex="-1">Data use and feedback</h2>
+        <p>Permission to run an AI feature is limited to that service. It does not grant permission to train models. OpenAI says it excludes API inputs and outputs from training by default. We request that responses be excluded from storage for later retrieval. Safety logs may still contain content for up to 30 days by default, or longer for legal or safety reasons.</p>
+        <p>Read <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI’s API data controls</a>, the <a href="/apps/offerhorizon/privacy/">OfferHorizon privacy policy</a> and our <a href="/apps/offerhorizon/terms/">terms of service</a>.</p>
+        <p>To question a result, email Elli Raynai at <a href="mailto:elli@multitouch.studio">elli@multitouch.studio</a> with the feature, date and public source link if available. Leave out private store and customer details.</p>
+        <p class="policy-top"><a href="#main">Back to top <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </div>
+  </main>
+  <footer class="shell footer"><div><a class="wordmark" href="/">MULTITOUCH</a><p class="small">Independent Shopify development studio.</p></div><div class="footer-links"><a href="/contact/">Contact</a><a href="/shopify-fix/">Fix Finder</a><a href="https://www.elliraynai.com/">See Elli’s work</a><a href="/privacy/">Website privacy</a><a href="/terms/">Website terms</a></div><p class="small copyright">Built by Elli Raynai · Multitouch</p></footer>
+</body>
+</html>
