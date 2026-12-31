@@ -14,7 +14,7 @@
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
-.policy-menu p { font-size: 1.22rem; font-weight: 700; letter-spacing: -.04em }
+.policy-menu p { display: flex; align-items: center; gap: .65rem; font-size: 1.22rem; font-weight: 700; letter-spacing: -.04em }
 .policy-menu a {
   display: inline-flex;
   align-items: center;
@@ -45,23 +45,22 @@
 .policy-intro .lead { max-width: 55ch; line-height: 1.5 }
 .policy-intro .small { margin-top: 1.1rem; font-size: .9rem }
 
-/* A small sunset drawn in CSS so reading the policies needs no remote assets. */
-@media (min-width: 54rem) {
+.offerhorizon-icon {
+  border-radius: 20%;
+  box-shadow: 0 0 0 1px #572e1010, 0 .4rem 1.4rem #9a3c0f0a;
+}
+.policy-intro .offerhorizon-icon { display: none }
+@media screen and (min-width: 54rem) {
+  .policy-menu .offerhorizon-icon { display: none }
   .policy-intro { padding-right: 29% }
-  .policy-intro::after {
-    content: "";
+  .policy-intro .offerhorizon-icon {
+    display: block;
     position: absolute;
     top: 50%;
-    right: 2%;
+    right: 3%;
     transform: translateY(-50%);
-    width: 23%;
-    aspect-ratio: 1.65;
-    background:
-      linear-gradient(#bd431a, #bd431a) 50% 60% / 100% 1px no-repeat,
-      radial-gradient(ellipse 36% 99% at 50% 100%, #ffb076 0%, #ff8447 68%, #f0602b 99%, transparent 100%) 50% 0 / 100% 60% no-repeat,
-      repeating-linear-gradient(0deg, transparent 0 6px, #ffd9bb 6px 10px) 50% 100% / 100% 40% no-repeat,
-      radial-gradient(ellipse 36% 99% at 50% 0, #ee7542, transparent 98%) 50% 100% / 100% 40% no-repeat;
-    mask: linear-gradient(black 66%, transparent);
+    width: 19%;
+    height: auto;
   }
 }
 .policy-layout {
@@ -127,7 +126,7 @@
   .contents a { line-height: 1.35 }
 }
 @media print {
-  .mast, .footer, .contents, .policy-menu nav, .policy-top, .policy-intro::after, .skip { display: none }
+  .mast, .footer, .contents, .policy-menu nav, .policy-top, .offerhorizon-icon, .skip { display: none }
   .offerhorizon { background: white }
   .shell { width: 100% }
   .policy-menu { border: 0; padding: 0 }
